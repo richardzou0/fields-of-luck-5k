@@ -8,7 +8,7 @@ export const headline = `${display} leading-[0.9] text-balance md:leading-[0.88]
 
 // Underlined text links ("Get directions", "Get in touch.")
 export const textLink =
-  "inline-flex min-h-11 items-center text-link font-bold underline decoration-2 underline-offset-[5px] hover:opacity-85";
+  "inline-flex min-h-11 items-center text-link font-bold line-link [--line-y:6px]";
 
 // Outlined button ("View the route on MapMyRun")
 export const outlineButton =

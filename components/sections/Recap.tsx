@@ -19,7 +19,7 @@ export function Recap({ content }: { content: SiteContent }) {
       <div className="flex flex-col items-start gap-2 px-gutter pt-6 pb-16 md:grid md:grid-cols-2 md:items-center md:gap-x-split md:gap-y-0 md:pt-[clamp(1.5rem,2.5vw,2.875rem)] md:pb-[clamp(4rem,6.111vw,7rem)]">
         <div className="flex flex-col items-start md:flex-row md:flex-wrap md:gap-x-10">
           {recap.links.map((link) => (
-            <a key={link.url} href={link.url} target="_blank" rel="noopener" className={`${textLink} text-link-lg`}>
+            <a key={link.url} href={link.url} target="_blank" rel="noopener" className={`${textLink} text-link-lg [--line-y:4px]`}>
               {link.label}
             </a>
           ))}

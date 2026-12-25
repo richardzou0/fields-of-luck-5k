@@ -48,6 +48,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-25: Link hovers: underlined links (Get directions, Get in touch., recap and news links, links inside text) slide their line away to the right and redraw it from the left. Header and footer menu links draw a line in from the left. Edit `line-link` and `line-hover` in `app/globals.css` to change them.
 - 2026-12-24: Text fields no longer show the blue focus box when clicked. Their border thickens instead (ink on the contact form, white in the footer). Buttons and links keep the blue ring for keyboard users.
 - 2026-12-24: Fixed scrolling getting stuck, then jumping, when using a trackpad over the 2026 recap photos (Chrome and Safari). On computers with a mouse or trackpad, the photo row now only moves for sideways scrolling and passes up-and-down scrolling to the page; the arrows and arrow keys still work. Phones keep normal swiping.
 - 2026-12-24: Fixed stutter and jumping while scrolling past the 2026 recap on a first visit. The drifting photos now move without being redrawn, recap photos load at the size they're shown and as WebP instead of AVIF, and recap clips only start once they've settled on screen.

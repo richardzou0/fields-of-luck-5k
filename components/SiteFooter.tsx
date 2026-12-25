@@ -16,7 +16,7 @@ export function SiteFooter({ content }: { content: SiteContent }) {
             <SmartLink
               key={link.label}
               href={fillLink(link.to, content)}
-              className="flex min-h-11 items-center font-display text-footer-link leading-none font-black tracking-[-0.005em] uppercase hover:opacity-85"
+              className="flex min-h-11 items-center justify-self-start font-display text-footer-link leading-none font-black tracking-[-0.005em] uppercase line-hover [--line-y:2px]"
             >
               {link.label}
             </SmartLink>

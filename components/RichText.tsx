@@ -16,7 +16,7 @@ export function RichText({ text, registerUrl }: { text: string; registerUrl: str
             <SmartLink
               key={i}
               href={href}
-              className={`font-bold underline-offset-4 hover:opacity-85 ${href.startsWith("#") ? "whitespace-nowrap" : ""}`}
+              className={`font-bold line-link ${href.startsWith("#") ? "whitespace-nowrap" : ""}`}
             >
               {link[1]}
             </SmartLink>

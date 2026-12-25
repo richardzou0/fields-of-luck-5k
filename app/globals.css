@@ -122,11 +122,55 @@ body {
   }
 }
 
+/* Underlined links: the line is drawn as a background so it can move.
+   --line-y lifts it from the bottom of the link's box to sit just under the text. */
+@utility line-link {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 100% 2px;
+  background-position: 0 calc(100% - var(--line-y, 0px));
+  &:hover {
+    animation: line-redraw 0.7s var(--ease-rise);
+  }
+}
+/* On hover the line slides away to the right, then draws back in from the left */
+@keyframes line-redraw {
+  0% {
+    background-size: 100% 2px;
+    background-position: 100% calc(100% - var(--line-y, 0px));
+  }
+  45% {
+    background-size: 0% 2px;
+    background-position: 100% calc(100% - var(--line-y, 0px));
+  }
+  55% {
+    background-size: 0% 2px;
+    background-position: 0 calc(100% - var(--line-y, 0px));
+  }
+  100% {
+    background-size: 100% 2px;
+    background-position: 0 calc(100% - var(--line-y, 0px));
+  }
+}
+/* Menu links: no line until hover, then it draws in from the left */
+@utility line-hover {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-size: 0% 2px;
+  background-position: 0 calc(100% - var(--line-y, 0px));
+  transition: background-size 0.4s var(--ease-rise);
+  &:hover {
+    background-size: 100% 2px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   a,
   button,
   summary {
     transition: none !important;
+    animation: none !important;
   }
 }
 

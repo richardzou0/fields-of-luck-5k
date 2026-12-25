@@ -52,7 +52,7 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
             <Link
               key={item.to}
               href={item.to}
-              className="inline-flex min-h-11 items-center text-nav font-bold whitespace-nowrap decoration-2 underline-offset-[6px] hover:underline"
+              className="inline-flex min-h-11 items-center text-nav font-bold whitespace-nowrap line-hover [--line-y:6px]"
             >
               {item.label}
             </Link>
