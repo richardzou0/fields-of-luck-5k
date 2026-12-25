@@ -17,7 +17,6 @@ export type ArtPhoto = {
 
 export type Link = { label: string; url: string };
 
-export type RecapItem = Photo & { video?: string };
 
 export const site = {
   site: {
@@ -245,16 +244,13 @@ export const site = {
     headline: "2026: The First Fields of Luck",
     carousel: [
       { src: "/images/recap/01-crowd.jpg", width: 1680, height: 1120, alt: "The 2026 start crowd from straight above" },
-      { src: "/images/recap/02-start-poster.jpg", width: 608, height: 1080, alt: "Runners waiting under the start arch", video: "/video/recap-02-start.mp4" },
       { src: "/images/recap/03-friends.jpg", width: 1680, height: 1120, alt: "Friends in green race shirts running past the flowers" },
       { src: "/images/recap/04-hat.jpg", width: 840, height: 1120, alt: "A runner in a green checked shirt and bucket hat" },
       { src: "/images/recap/05-field.jpg", width: 1680, height: 1120, alt: "The start area and fields from above" },
-      { src: "/images/recap/06-leave-poster.jpg", width: 608, height: 1080, alt: "Runners leaving the start", video: "/video/recap-06-leave.mp4" },
       { src: "/images/recap/07-pack.jpg", width: 1680, height: 1120, alt: "A group of runners on the dirt path" },
       { src: "/images/recap/08-medal.jpg", width: 840, height: 1120, alt: "A finisher taking a photo with a medal" },
-      { src: "/images/recap/09-cheer-poster.jpg", width: 608, height: 1080, alt: "Runners cheering through the arch", video: "/video/recap-09-cheer.mp4" },
       { src: "/images/recap/10-finish.jpg", width: 840, height: 1120, alt: "A finisher receiving a medal" },
-    ] as RecapItem[],
+    ] as Photo[],
     links: [
       { label: "2026 race results", url: "https://results.raceroster.com/v2/en-US/results/3kdcddfw7bsqryna/results" },
       // Still on the old Squarespace site. It stops working after the move.

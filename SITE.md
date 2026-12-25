@@ -9,7 +9,7 @@
 - **Rules:** square photos and panels, 4 px corners on buttons and fields, no shadows or decorative gradients.
 
 ## Pages
-- **Home** (`/`): the hero with the drone video (desktop) or still photo (phone), then Why, Race Weekend, The Course, What You Get, Giving Back, FAQ, Partners, 2026 Recap and Contact.
+- **Home** (`/`): the hero with the drone video (desktop) or still photo (phone), then Why, Race Weekend, The Course, What You Get, Giving Back, FAQ, Partners, 2026 Recap (a sideways row of 7 photos) and Contact.
 - **Partners** (`/partners`): partner logos with links, and the sponsor line.
 - The old address `/home` sends people to `/`.
 
@@ -48,6 +48,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-25: The 2026 recap row shows photos only. The three video clips (start arch, leaving the start, cheering) and their files were removed; the originals are still in the build materials folder.
 - 2026-12-25: Menu and footer links to a section (like 2026 Recap) now scroll straight there from where you are. Clicking the same link twice works, and coming from the Partners page lands directly on the section instead of scrolling down from the top.
 - 2026-12-25: Link hovers: underlined links (Get directions, Get in touch., recap and news links, links inside text) slide their line away to the right and redraw it from the left. Header and footer menu links draw a line in from the left. Edit `line-link` and `line-hover` in `app/globals.css` to change them.
 - 2026-12-24: Text fields no longer show the blue focus box when clicked. Their border thickens instead (ink on the contact form, white in the footer). Buttons and links keep the blue ring for keyboard users.
