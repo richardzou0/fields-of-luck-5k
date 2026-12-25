@@ -77,7 +77,7 @@ export function RegisterBar({ register }: { register: Register }) {
   const show = usePastHero("[data-hero]");
   if (!show) return null;
   return (
-    <div className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_3.5rem] gap-2 bg-white px-gutter py-2.5 nav:hidden">
+    <div data-menu-bar className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_3.5rem] gap-2 bg-white px-gutter py-2.5 nav:hidden">
       <a
         href={register.url}
         target="_blank"

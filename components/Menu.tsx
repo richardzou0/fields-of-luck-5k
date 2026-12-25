@@ -30,6 +30,9 @@ export function MenuProvider({
 }) {
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  // Opened from the bottom Register bar: the close button goes where that bar's menu button
+  // was, under the visitor's thumb. Opened from the header: top right, like the header button.
+  const [fromBar, setFromBar] = useState(false);
   const trigger = useRef<HTMLElement | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -38,6 +41,7 @@ export function MenuProvider({
 
   const show = useCallback((el: HTMLElement) => {
     trigger.current = el;
+    setFromBar(!!el.closest("[data-menu-bar]"));
     setOpen(true);
   }, []);
 
@@ -101,19 +105,16 @@ export function MenuProvider({
         >
           <div className="flex h-16 shrink-0 items-center justify-between px-gutter">
             <Image src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} className="block h-auto w-[170px]" />
-            <button
-              type="button"
-              aria-label="Close menu"
-              onClick={() => close(true)}
-              className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center"
-            >
-              {/* Sits exactly where the menu button was: its two lines turn into an X as the
-                  menu opens, and back into the menu icon as it closes. */}
-              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M3 8h18" className={`${lineMotion} ${open ? "translate-y-1 rotate-45" : ""}`} />
-                <path d="M3 16h18" className={`${lineMotion} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
-              </svg>
-            </button>
+            {!fromBar && (
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => close(true)}
+                className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center"
+              >
+                <MenuToX open={open} />
+              </button>
+            )}
           </div>
           <nav aria-label="Main" className="flex flex-1 flex-col justify-center gap-3 px-gutter py-6">
             {menu.map((item, i) => (
@@ -132,7 +133,8 @@ export function MenuProvider({
               </a>
             ))}
           </nav>
-          <div className="px-gutter py-2.5">
+          {/* Same layout as the bottom Register bar, so its menu button turns into the X in place */}
+          <div className={`px-gutter py-2.5 ${fromBar ? "grid grid-cols-[minmax(0,1fr)_3.5rem] gap-2" : ""}`}>
             <a
               href={register.url}
               target="_blank"
@@ -141,10 +143,30 @@ export function MenuProvider({
             >
               {register.label}
             </a>
+            {fromBar && (
+              <button
+                type="button"
+                aria-label="Close menu"
+                onClick={() => close(true)}
+                className="flex h-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white"
+              >
+                <MenuToX open={open} />
+              </button>
+            )}
           </div>
         </div>
       )}
     </MenuContext.Provider>
+  );
+}
+
+// The menu icon's two lines turn into an X as the menu opens, and back as it closes.
+function MenuToX({ open }: { open: boolean }) {
+  return (
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+      <path d="M3 8h18" className={`${lineMotion} ${open ? "translate-y-1 rotate-45" : ""}`} />
+      <path d="M3 16h18" className={`${lineMotion} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
+    </svg>
   );
 }
 
