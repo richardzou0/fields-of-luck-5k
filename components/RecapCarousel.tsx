@@ -34,18 +34,28 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
   // Clips play silently, only while they're on screen, and never with reduced motion on.
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
+    // A clip only starts once it has stayed on screen for a moment, so scrolling
+    // past the row doesn't set off every download at once.
     const clips = [...(track.current?.querySelectorAll("video") ?? [])];
+    const waits = new Map<HTMLVideoElement, number>();
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
           const v = e.target as HTMLVideoElement;
-          if (e.isIntersecting && !still.matches) v.play().catch(() => {});
-          else v.pause();
+          clearTimeout(waits.get(v));
+          if (e.isIntersecting && !still.matches) {
+            waits.set(v, window.setTimeout(() => v.play().catch(() => {}), 600));
+          } else {
+            v.pause();
+          }
         }),
-      { threshold: 0.5 },
+      { threshold: 0.6 },
     );
     clips.forEach((v) => io.observe(v));
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      waits.forEach((id) => clearTimeout(id));
+    };
   }, []);
 
   function step(direction: 1 | -1) {
@@ -56,7 +66,7 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
   }
 
   const arrowClass =
-    "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white disabled:cursor-default disabled:opacity-30";
+    "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white enabled:hover:bg-ink enabled:hover:text-white disabled:cursor-default disabled:opacity-30";
 
   return (
     <>
@@ -104,7 +114,7 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
               width={item.width}
               height={item.height}
               alt={item.alt}
-              sizes="(min-width: 768px) 60vw, 300px"
+              sizes={item.width > item.height ? "(min-width: 768px) 58vw, 300px" : "(min-width: 768px) 29vw, 300px"}
               className={`${itemClass} ${shape(item)}`}
             />
           ),

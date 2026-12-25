@@ -15,7 +15,7 @@
 
 ## Components
 - **Header** (`components/SiteHeader.tsx`): logo, menu and Register. On desktop it turns white once you start scrolling. On phones, a bar with Register and the menu button sticks to the bottom after the hero's Register button scrolls away.
-- **Phone menu** (`components/Menu.tsx`): full screen, closes with Escape, works by keyboard.
+- **Phone menu** (`components/Menu.tsx`): full screen, fades in, closes with Escape, works by keyboard.
 - **Footer** (`components/SiteFooter.tsx`): links, email signup, copyright and photo credit.
 - **Sections** (`components/sections/`): one file per section on the home page.
 - **Forms** (`components/Forms.tsx`, `app/actions.ts`): contact form and footer signup.
@@ -48,6 +48,8 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-24: Fixed stutter and jumping while scrolling past the 2026 recap on a first visit. The drifting photos now move without being redrawn, recap photos load at the size they're shown and as WebP instead of AVIF, and recap clips only start once they've settled on screen.
+- 2026-12-24: Smooth hover effects on all buttons (Register darkens, MapMyRun and the recap arrows fill with ink, Send lightens, Sign up fills white). FAQ answers slide open and closed. The phone menu fades and slides in, with its links following one after another.
 - 2026-12-24: Removed the "pass under the Start/Finish arch three times" text and the arch drawing from The Course, at Richard's request. The section is now the course text and MapMyRun button beside the map.
 - 2026-12-24: Built the full site from Design A v2: both pages, all sections, phone menu, pinned bars, hero video with a pause button, motion, forms, search and sharing tags, sitemap and Event data for Google.
 

@@ -14,22 +14,25 @@ export function Motion() {
     let photos: HTMLElement[] = [];
     let frame = 0;
 
+    // All measuring happens before any writing, so the browser lays the page out once per frame.
     function update() {
       frame = 0;
       const tall = innerHeight;
-      heads = heads.filter((h) => {
-        const r = h.getBoundingClientRect();
+      const headBoxes = heads.map((h) => h.getBoundingClientRect());
+      const photoBoxes = photos.map((p) => p.parentElement?.getBoundingClientRect());
+      heads = heads.filter((h, i) => {
+        const r = headBoxes[i];
         if (r.top - r.height * 1.08 > tall * 0.85) return true;
         h.classList.add("up");
         h.classList.remove("rise");
         return false;
       });
-      for (const p of photos) {
-        const box = p.parentElement?.getBoundingClientRect();
-        if (!box || box.bottom < -200 || box.top > tall + 200) continue;
+      photos.forEach((p, i) => {
+        const box = photoBoxes[i];
+        if (!box || box.bottom < -200 || box.top > tall + 200) return;
         const at = Math.max(-1, Math.min(1, (box.top + box.height / 2 - tall / 2) / ((tall + box.height) / 2)));
-        p.style.transform = `translateY(${(-at * 5.5).toFixed(2)}%) scale(1.12)`;
-      }
+        p.style.transform = `translate3d(0, ${(-at * 5.5).toFixed(2)}%, 0) scale(1.12)`;
+      });
     }
     const onScroll = () => {
       frame ||= requestAnimationFrame(update);

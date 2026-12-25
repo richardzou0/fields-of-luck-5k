@@ -14,7 +14,7 @@ export const useOpenMenu = () => useContext(MenuContext);
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Moves to a section on the home page, or to another page.
-export function goTo(href: string, pathname: string, push: (href: string) => void) {
+function goTo(href: string, pathname: string, push: (href: string) => void) {
   const [path, hash] = href.split("#");
   if (hash && (path || "/") === pathname) {
     const target = document.getElementById(hash);
@@ -41,6 +41,7 @@ export function MenuProvider({
   children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
   const trigger = useRef<HTMLElement | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   const page = useRef<HTMLDivElement>(null);
@@ -55,7 +56,13 @@ export function MenuProvider({
   const close = useCallback((refocus: boolean) => {
     document.documentElement.style.overflow = "";
     setOpen(false);
-    if (refocus) trigger.current?.focus({ preventScroll: true });
+    // Stay on screen briefly so the menu can fade out.
+    if (!reducedMotion()) {
+      setClosing(true);
+      window.setTimeout(() => setClosing(false), 220);
+    }
+    // Wait a frame: until the menu has closed, the rest of the page can't take focus.
+    if (refocus) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   }, []);
 
   useEffect(() => {
@@ -92,14 +99,19 @@ export function MenuProvider({
       <div ref={page} inert={open}>
         {children}
       </div>
-      {open && (
+      {(open || closing) && (
         <div
           ref={dialog}
           role="dialog"
           aria-modal="true"
           aria-label="Menu"
+          aria-hidden={!open}
           tabIndex={-1}
-          className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none"
+          className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none transition-[opacity,translate] motion-reduce:transition-none ${
+            open
+              ? "duration-300 ease-out starting:-translate-y-3 starting:opacity-0"
+              : "pointer-events-none -translate-y-3 opacity-0 duration-200 ease-in"
+          }`}
         >
           <div className="flex h-16 shrink-0 items-center justify-between px-gutter">
             <Image src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} className="block h-auto w-[170px]" />
@@ -115,16 +127,17 @@ export function MenuProvider({
             </button>
           </div>
           <nav aria-label="Main" className="flex flex-1 flex-col justify-center gap-3 px-gutter py-6">
-            {menu.map((item) => (
+            {menu.map((item, i) => (
               <a
                 key={item.to}
                 href={item.to}
+                style={{ transitionDelay: open ? `${80 + i * 35}ms` : "0ms" }}
                 onClick={(e) => {
                   e.preventDefault();
                   close(false);
                   goTo(item.to, pathname, router.push);
                 }}
-                className="flex min-h-11 items-center font-display text-menu leading-[0.9] font-black tracking-[-0.005em] uppercase"
+                className="flex min-h-11 items-center font-display text-menu leading-[0.9] font-black tracking-[-0.005em] uppercase transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none"
               >
                 {item.label}
               </a>
@@ -135,7 +148,7 @@ export function MenuProvider({
               href={register.url}
               target="_blank"
               rel="noopener"
-              className="flex h-14 items-center justify-center rounded-[4px] bg-green text-button font-extrabold text-white"
+              className="flex h-14 items-center justify-center rounded-[4px] bg-green text-button font-extrabold text-white hover:bg-green-dark"
             >
               {register.label}
             </a>

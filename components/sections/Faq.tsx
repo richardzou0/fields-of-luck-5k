@@ -1,6 +1,7 @@
 import type { SiteContent } from "@/content/site";
 import { RichText } from "@/components/RichText";
 import { headline, textLink } from "@/lib/styles";
+import { FaqMotion } from "@/components/FaqMotion";
 
 export function Faq({ content }: { content: SiteContent }) {
   const { faq, race } = content;
@@ -14,7 +15,10 @@ export function Faq({ content }: { content: SiteContent }) {
               {item.question}
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="2.5">
                 <path d="M1 10h18" />
-                <path d="M10 1v18" className="group-open:hidden" />
+                <path
+                  d="M10 1v18"
+                  className="origin-center transition-transform duration-300 [transform-box:fill-box] group-open:scale-y-0 group-data-closing:scale-y-100 motion-reduce:transition-none"
+                />
               </svg>
             </summary>
             <p className="pr-9 pb-6 text-answer leading-[1.5]">
@@ -30,6 +34,7 @@ export function Faq({ content }: { content: SiteContent }) {
           </details>
         ))}
       </div>
+      <FaqMotion />
     </section>
   );
 }

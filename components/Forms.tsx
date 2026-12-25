@@ -130,7 +130,7 @@ export function ContactForm({ labels, button }: { labels: { name: string; email:
       <button
         type="submit"
         disabled={pending}
-        className="h-14 cursor-pointer rounded-[4px] bg-ink text-button font-extrabold text-white hover:opacity-90 disabled:cursor-wait disabled:opacity-70"
+        className="h-14 cursor-pointer rounded-[4px] bg-ink text-button font-extrabold text-white hover:bg-ink-soft disabled:cursor-wait disabled:opacity-70"
       >
         {button}
       </button>
@@ -172,7 +172,7 @@ export function SignupForm({ label, placeholder, button }: { label: string; plac
         <button
           type="submit"
           disabled={pending}
-          className="h-[3.375rem] cursor-pointer rounded-[4px] border-2 border-white px-5 text-[1.125rem] font-extrabold text-white hover:opacity-85 disabled:cursor-wait disabled:opacity-70"
+          className="h-[3.375rem] cursor-pointer rounded-[4px] border-2 border-white px-5 text-[1.125rem] font-extrabold text-white hover:bg-white hover:text-ink disabled:cursor-wait disabled:opacity-70"
         >
           {button}
         </button>

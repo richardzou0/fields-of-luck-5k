@@ -9,6 +9,8 @@
   /* Colors */
   --color-ink: #10211a;
   --color-green: #00754a;
+  --color-green-dark: #005a39; /* Register buttons on hover */
+  --color-ink-soft: #2a4136; /* Send button on hover */
   --color-pink: #f7a9be;
   --color-yellow: #ffc629;
   --color-pale: #ecefea;
@@ -87,11 +89,31 @@ html {
   html {
     scroll-behavior: smooth;
   }
+  /* Drifting photos get their own layer, so moving them never repaints the photo */
+  img[data-drift] {
+    will-change: transform;
+  }
 }
 
 body {
   background: #ffffff;
   color: var(--color-ink);
+}
+
+/* Buttons and links ease between states instead of switching instantly */
+a,
+button,
+summary {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  summary {
+    transition: none;
+  }
 }
 
 :focus-visible {
