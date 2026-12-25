@@ -27,3 +27,6 @@ export const VIDEO_MEDIA = "(min-width: 1024px) and (orientation: landscape)";
 // Dark fade behind text that sits low on a photo. It never reaches the sky.
 export const photoFade =
   "bg-[linear-gradient(0deg,rgba(16,33,26,0.9)_0%,rgba(16,33,26,0.78)_45%,rgba(16,33,26,0)_100%)] md:bg-[linear-gradient(0deg,rgba(16,33,26,0.9)_0%,rgba(16,33,26,0.74)_45%,rgba(16,33,26,0)_100%)]";
+
+// A row that pins under the header while the next row slides up over it (768 px and up)
+export const stackRow = "md:sticky md:top-0 nav:top-20";
