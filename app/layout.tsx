@@ -59,7 +59,9 @@ export default async function RootLayout({
   const register = { url: content.race.registerUrl, label: content.race.registerLabel };
 
   return (
-    <html lang="en" className={`${sofia.variable} ${sofiaCondensed.variable}`}>
+    // data-scroll-behavior: when Next.js moves between pages it lands on the target section
+    // directly instead of smooth-scrolling there from the top.
+    <html lang="en" data-scroll-behavior="smooth" className={`${sofia.variable} ${sofiaCondensed.variable}`}>
       <body className="font-sans antialiased">
         <MenuProvider logo={content.site.logo} menu={content.menu} register={register}>
           <SiteHeader logo={content.site.logo} menu={content.menu} register={register} />

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { Photo } from "@/content/site";
+import { scrollToSection } from "@/lib/scrollToSection";
 
 type MenuItem = { label: string; to: string };
 type Register = { url: string; label: string };
@@ -12,22 +13,6 @@ const MenuContext = createContext<(trigger: HTMLElement) => void>(() => {});
 export const useOpenMenu = () => useContext(MenuContext);
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// Moves to a section on the home page, or to another page.
-function goTo(href: string, pathname: string, push: (href: string) => void) {
-  const [path, hash] = href.split("#");
-  if (hash && (path || "/") === pathname) {
-    const target = document.getElementById(hash);
-    if (!target) return;
-    history.pushState(null, "", `#${hash}`);
-    target.tabIndex = -1;
-    target.style.outline = "0";
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ behavior: reducedMotion() ? "instant" : "smooth" });
-    return;
-  }
-  push(href);
-}
 
 export function MenuProvider({
   logo,
@@ -135,7 +120,7 @@ export function MenuProvider({
                 onClick={(e) => {
                   e.preventDefault();
                   close(false);
-                  goTo(item.to, pathname, router.push);
+                  if (!scrollToSection(item.to, pathname)) router.push(item.to);
                 }}
                 className="flex min-h-11 items-center font-display text-menu leading-[0.9] font-black tracking-[-0.005em] uppercase transition-[opacity,translate] duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] starting:translate-y-4 starting:opacity-0 motion-reduce:transition-none"
               >

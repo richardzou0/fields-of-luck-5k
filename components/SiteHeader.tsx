@@ -1,11 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Photo } from "@/content/site";
 import { MenuButton } from "@/components/Menu";
+import { SmartLink } from "@/components/SmartLink";
 
 type MenuItem = { label: string; to: string };
 type Register = { url: string; label: string };
@@ -37,7 +37,7 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
     >
       <div aria-hidden="true" className={`absolute inset-0 hidden bg-white ${solid ? "nav:block" : ""}`} />
       <div className="relative flex h-full items-center justify-between gap-6 px-gutter">
-        <Link href="/#home" className="flex min-h-11 items-center">
+        <SmartLink href="/#home" className="flex min-h-11 items-center">
           <Image
             src={logo.src}
             width={logo.width}
@@ -46,16 +46,16 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
             preload
             className="block h-auto w-[170px] nav:w-[180px]"
           />
-        </Link>
+        </SmartLink>
         <nav aria-label="Main" className="hidden items-center gap-[clamp(1.125rem,2.083vw,2.25rem)] nav:flex">
           {menu.map((item) => (
-            <Link
+            <SmartLink
               key={item.to}
               href={item.to}
               className="inline-flex min-h-11 items-center text-nav font-bold whitespace-nowrap line-hover [--line-y:6px]"
             >
               {item.label}
-            </Link>
+            </SmartLink>
           ))}
           <a
             href={register.url}
