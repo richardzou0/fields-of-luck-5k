@@ -1,0 +1,57 @@
+# Fields of Luck 5K
+
+> The race website for the Fields of Luck 5K at The Flower Fields, Carlsbad, on Sunday, March 14, 2027. Built for Jason (race organizer) from Richard's approved Design A v2.
+
+## Brand Identity
+- **Personality:** bright, festive, confident. The venue does the selling.
+- **Colors:** Ink `#10211A` (text, footer), Green `#00754A` (Register buttons only), Pink `#F7A9BE`, Yellow `#FFC629`, Pale grey `#ECEFEA`, Orange `#DE4A14` (arch arrows only), Grey green `#C9D3CC`
+- **Fonts:** Sofia Sans Extra Condensed (black, uppercase) for headlines and times; Sofia Sans for everything else. Both are stored with the site in `public/fonts/`.
+- **Rules:** square photos and panels, 4 px corners on buttons and fields, no shadows or decorative gradients.
+
+## Pages
+- **Home** (`/`): the hero with the drone video (desktop) or still photo (phone), then Why, Race Weekend, The Course, What You Get, Giving Back, FAQ, Partners, 2026 Recap and Contact.
+- **Partners** (`/partners`): partner logos with links, and the sponsor line.
+- The old address `/home` sends people to `/`.
+
+## Components
+- **Header** (`components/SiteHeader.tsx`): logo, menu and Register. On desktop it turns white once you start scrolling. On phones, a bar with Register and the menu button sticks to the bottom after the hero's Register button scrolls away.
+- **Phone menu** (`components/Menu.tsx`): full screen, closes with Escape, works by keyboard.
+- **Footer** (`components/SiteFooter.tsx`): links, email signup, copyright and photo credit.
+- **Sections** (`components/sections/`): one file per section on the home page.
+- **Forms** (`components/Forms.tsx`, `app/actions.ts`): contact form and footer signup.
+
+## Where the words and photos live
+All copy, links, photos and alt text are in **`content/site.ts`**, copied word for word from `content.json`. Edit there for now. When Sanity is connected, Jason will edit the same content in the editor instead.
+
+The race date, start time, venue address and Register link are each entered once and reused. **These places spell out dates or times inside sentences and must be updated by hand each year:**
+- Race Weekend: packet pickup days and times, race-day schedule, "Race day: Sunday, March 14"
+- The Course: "The course closes at 8:45 AM"
+- FAQ: "What should I know for race day?", "Where is packet pickup?", "Can I register on race day?", "Tell me about the course."
+- Giving back: "Our 2027 charity partner…"
+- Recap: headline and link labels say 2026
+- Footer: "© 2027"
+
+## Forms
+The forms check what's typed, then send it to a webhook address set in the hosting settings:
+- `CONTACT_FORM_WEBHOOK_URL` for the contact form
+- `SIGNUP_FORM_WEBHOOK_URL` for the email signup
+
+Until those are set, both forms show "Sorry, that didn't send. Please try again later." They never show a thank-you unless the message really went through. Spam protection is invisible: a hidden field and a minimum time on the page.
+
+## Still to do before launch
+- Replace the 2026 course map placeholder (`public/images/course-map-2026-placeholder.png`).
+- Get the original logo (ideally SVG) for a sharper header logo and a proper favicon.
+- Decide where contact messages and signups go.
+- Approve the form messages, including the proposed failure wording.
+- Find a new home for the 2026 photo gallery (the link still points to the old Squarespace site).
+- Connect Sanity so Jason can edit without code.
+- Test in Safari, Firefox and on a real iPhone.
+
+## Recent Changes
+- 2026-12-24: Removed the "pass under the Start/Finish arch three times" text and the arch drawing from The Course, at Richard's request. The section is now the course text and MapMyRun button beside the map.
+- 2026-12-24: Built the full site from Design A v2: both pages, all sections, phone menu, pinned bars, hero video with a pause button, motion, forms, search and sharing tags, sitemap and Event data for Google.
+
+## How to Customize
+- **Change colors, fonts or type sizes:** edit the tokens at the top of `app/globals.css`. Every section uses them.
+- **Change words, links or photos:** edit `content/site.ts`.
+- **Add a photo:** put it in `public/images/photos/`, then point to it in `content/site.ts` with its width, height and alt text.

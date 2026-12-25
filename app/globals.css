@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/*
+  Fields of Luck design tokens. Change a value here and it changes everywhere.
+  Type sizes grow smoothly from the phone design (390 px wide) to the desktop
+  design (1440 px wide), and stop growing at 1680 px.
+*/
+@theme {
+  /* Colors */
+  --color-ink: #10211a;
+  --color-green: #00754a;
+  --color-pink: #f7a9be;
+  --color-yellow: #ffc629;
+  --color-pale: #ecefea;
+  --color-orange: #de4a14;
+  --color-sage: #c9d3cc;
+  --color-focus: #1b5fd0;
+  --color-error: #b3261e;
+  --color-error-on-ink: #ffb4ab;
+
+  /* Fonts (set up in app/layout.tsx) */
+  --font-sans: var(--font-sofia), Arial, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
+
+  /* Below this width the site uses the phone header and menu button */
+  --breakpoint-nav: 68.75rem;
+
+  /* Type sizes */
+  --text-hero: clamp(min(6.5rem, 26.667vw), 4.5036rem + 8.19vw, 13.1036rem);
+  --text-hero-wide: min(13.2vw, 26svh, 13.1036rem);
+  --text-display: clamp(min(5.25rem, 21.538vw), 3.7643rem + 6.095vw, 10.1643rem);
+  --text-why: clamp(min(5.25rem, 21.538vw), 3.95rem + 5.333vw, 9.55rem);
+  --text-feature: clamp(min(3.75rem, 15.385vw), 2.5429rem + 4.952vw, 7.7429rem);
+  --text-gear: clamp(min(3.75rem, 15.385vw), 2.9143rem + 3.429vw, 6.5143rem);
+  --text-contact: clamp(min(4.5rem, 18.462vw), 3.85rem + 2.667vw, 6.65rem);
+  --text-partners: clamp(min(4rem, 16.41vw), 3.4429rem + 2.286vw, 5.8429rem);
+  --text-partners-page: clamp(min(5.125rem, 21.026vw), 4.2429rem + 3.619vw, 8.0429rem);
+  --text-recap: min(2rem, 8.2vw);
+  --text-recap-wide: min(7.44vw - 0.45rem, 7.25rem);
+  --text-closing: clamp(min(3.5rem, 14.359vw), 3.1286rem + 1.524vw, 4.7286rem);
+  --text-h3: clamp(min(3.375rem, 13.846vw), 3.2357rem + 0.571vw, 3.8357rem);
+  --text-slot: clamp(min(2.75rem, 11.282vw), 2.3786rem + 1.524vw, 3.9786rem);
+  --text-time: clamp(1.875rem, 1.7357rem + 0.571vw, 2.3357rem);
+  --text-date: clamp(min(2.5rem, 10.256vw), 1.9429rem + 2.286vw, 4.3429rem);
+  --text-menu: min(3.75rem, 14vw);
+  --text-footer-link: clamp(2.125rem, 2.0786rem + 0.19vw, 2.2786rem);
+  --text-tagline: clamp(1.25rem, 1.1107rem + 0.571vw, 1.7107rem);
+  --text-lead: clamp(1.375rem, 1.1429rem + 0.952vw, 2.1429rem);
+  --text-course-lead: clamp(1.5rem, 1.3143rem + 0.762vw, 2.1143rem);
+  --text-giving: clamp(1.5rem, 1.4071rem + 0.381vw, 1.8071rem);
+  --text-get: clamp(1.125rem, 1.0321rem + 0.381vw, 1.4321rem);
+  --text-body: clamp(1.125rem, 1.0786rem + 0.19vw, 1.2786rem);
+  --text-answer: clamp(1.125rem, 1.1018rem + 0.095vw, 1.2018rem);
+  --text-link: 1.125rem;
+  --text-link-lg: 1.375rem;
+  --text-nav: 1.0625rem;
+  --text-button: 1.1875rem;
+  --text-label: 1.0625rem;
+  --text-small: min(1rem, 3.8vw);
+
+  /* Spacing */
+  --spacing-gutter: max(1.25rem, 5.556vw, calc((100vw - 1680px) / 2));
+  --spacing-col: clamp(1.5rem, 3.333vw, 3rem); /* padding beside a column */
+  --spacing-split: clamp(3rem, 6.667vw, 6rem); /* gap between two columns */
+  --spacing-section: clamp(4rem, 6.667vw, 7rem);
+  --spacing-section-sm: clamp(3rem, 5.556vw, 6rem);
+  --spacing-stack: clamp(1.5rem, 3.889vw, 4.5rem);
+
+  /* Headline motion */
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  scroll-padding-bottom: 5rem; /* room for the pinned Register bar on phones */
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+@media (width >= 68.75rem) {
+  html {
+    scroll-padding-top: 5rem; /* room for the pinned header on desktop */
+    scroll-padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Headlines rise into place once. The classes are added by components/Motion.tsx,
+   so without JavaScript every headline simply shows. */
+h2.rise {
+  clip-path: inset(-8% -8% 108% -8%);
+  transform: translateY(108%);
+}
+h2.up {
+  clip-path: inset(-8% -8% -20% -8%);
+  transition:
+    transform 0.9s var(--ease-rise),
+    clip-path 0.9s var(--ease-rise);
+}

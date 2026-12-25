@@ -1,0 +1,115 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { RecapItem } from "@/content/site";
+import { display } from "@/lib/styles";
+
+type Item = RecapItem & { poster?: string };
+
+const itemClass = "block h-[25rem] w-auto flex-none snap-start object-cover md:h-[clamp(25rem,38.889vw,44.75rem)]";
+
+// Photos are 3:4 on phones. Landscape photos widen to 3:2 from 768 px up. Clips stay 9:16.
+const shape = (item: Item) =>
+  item.video ? "aspect-[9/16]" : item.width > item.height ? "aspect-[3/4] md:aspect-[3/2]" : "aspect-[3/4]";
+
+export function RecapCarousel({ headline, items }: { headline: string; items: Item[] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+
+  const updateArrows = useCallback(() => {
+    const t = track.current;
+    if (!t) return;
+    setAtStart(t.scrollLeft < 4);
+    setAtEnd(t.scrollLeft > t.scrollWidth - t.clientWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateArrows();
+    addEventListener("resize", updateArrows);
+    return () => removeEventListener("resize", updateArrows);
+  }, [updateArrows]);
+
+  // Clips play silently, only while they're on screen, and never with reduced motion on.
+  useEffect(() => {
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const clips = [...(track.current?.querySelectorAll("video") ?? [])];
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting && !still.matches) v.play().catch(() => {});
+          else v.pause();
+        }),
+      { threshold: 0.5 },
+    );
+    clips.forEach((v) => io.observe(v));
+    return () => io.disconnect();
+  }, []);
+
+  function step(direction: 1 | -1) {
+    const t = track.current;
+    if (!t) return;
+    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    t.scrollBy({ left: t.clientWidth * 0.7 * direction, behavior: instant ? "instant" : "smooth" });
+  }
+
+  const arrowClass =
+    "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white disabled:cursor-default disabled:opacity-30";
+
+  return (
+    <>
+      <div className="flex items-end justify-between gap-6 px-gutter pt-16 pb-8 md:pt-section md:pb-[clamp(2.25rem,3.333vw,3.75rem)]">
+        <h2 className={`${display} text-recap leading-[0.9] whitespace-nowrap md:text-recap-wide md:leading-[0.88]`}>{headline}</h2>
+        <div className="hidden gap-2 md:flex">
+          <button type="button" aria-label="Previous photos" disabled={atStart} onClick={() => step(-1)} className={arrowClass}>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M20 12H5M11 5l-7 7 7 7" />
+            </svg>
+          </button>
+          <button type="button" aria-label="Next photos" disabled={atEnd} onClick={() => step(1)} className={arrowClass}>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M4 12h15M13 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={track}
+        onScroll={updateArrows}
+        tabIndex={0}
+        role="group"
+        aria-label="2026 photos and videos"
+        className="flex snap-x snap-proximity gap-2 overflow-x-auto scroll-px-gutter px-gutter [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
+      >
+        {items.map((item) =>
+          item.video ? (
+            <video
+              key={item.src}
+              src={item.video}
+              poster={item.poster}
+              muted
+              loop
+              playsInline
+              preload="none"
+              aria-label={item.alt}
+              className={`${itemClass} ${shape(item)}`}
+            />
+          ) : (
+            <Image
+              key={item.src}
+              src={item.src}
+              width={item.width}
+              height={item.height}
+              alt={item.alt}
+              sizes="(min-width: 768px) 60vw, 300px"
+              className={`${itemClass} ${shape(item)}`}
+            />
+          ),
+        )}
+      </div>
+    </>
+  );
+}
