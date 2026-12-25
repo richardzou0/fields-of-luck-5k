@@ -9,8 +9,6 @@
   /* Colors */
   --color-ink: #10211a;
   --color-green: #00754a;
-  --color-green-dark: #005a39; /* Register buttons on hover */
-  --color-ink-soft: #2a4136; /* Send button on hover */
   --color-pink: #f7a9be;
   --color-yellow: #ffc629;
   --color-pale: #ecefea;
@@ -100,19 +98,49 @@ body {
   color: var(--color-ink);
 }
 
-/* Buttons and links ease between states instead of switching instantly */
-a,
-button,
-summary {
-  transition-property: color, background-color, border-color, opacity;
-  transition-duration: 0.2s;
-  transition-timing-function: ease-out;
+/* Links ease between states instead of switching instantly. In the base layer,
+   so a button's own transition classes still win. */
+@layer base {
+  a,
+  button,
+  summary {
+    transition-property: color, background-color, border-color, opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-out;
+  }
 }
+
+/* Button hover: a fill rises from the bottom, and the button presses in slightly when clicked.
+   Pick the fill color with wipe-ink or wipe-white. */
+@utility wipe {
+  background-image: linear-gradient(var(--wipe-color, var(--color-ink)), var(--wipe-color, var(--color-ink)));
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 100% 0%;
+  transition:
+    background-size 0.45s var(--ease-rise),
+    color 0.3s ease-out,
+    border-color 0.3s ease-out,
+    scale 0.15s ease-out;
+  &:hover:not(:disabled) {
+    background-size: 100% 100%;
+  }
+  &:active:not(:disabled) {
+    scale: 0.97;
+  }
+}
+@utility wipe-ink {
+  --wipe-color: var(--color-ink);
+}
+@utility wipe-white {
+  --wipe-color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   a,
   button,
   summary {
-    transition: none;
+    transition: none !important;
   }
 }
 
