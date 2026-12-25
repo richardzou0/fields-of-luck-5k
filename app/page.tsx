@@ -54,7 +54,8 @@ export default async function Home() {
       <Why content={content} />
       <Weekend content={content} />
       <Course content={content} />
-      <WhatYouGet content={content} after={<Giving content={content} />} />
+      <WhatYouGet content={content} />
+      <Giving content={content} />
       <Faq content={content} />
       <Partners content={content} />
       <Recap content={content} />
