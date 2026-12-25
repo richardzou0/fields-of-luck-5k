@@ -48,6 +48,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-24: Fixed scrolling getting stuck, then jumping, when using a trackpad over the 2026 recap photos (Chrome and Safari). On computers with a mouse or trackpad, the photo row now only moves for sideways scrolling and passes up-and-down scrolling to the page; the arrows and arrow keys still work. Phones keep normal swiping.
 - 2026-12-24: Fixed stutter and jumping while scrolling past the 2026 recap on a first visit. The drifting photos now move without being redrawn, recap photos load at the size they're shown and as WebP instead of AVIF, and recap clips only start once they've settled on screen.
 - 2026-12-24: Button hovers: buttons fade smoothly into their hover colors and press in slightly when clicked. Register and Send turn into outlined (ghost) buttons, MapMyRun and the recap arrows fill with ink, and Sign up fills with white. To change the timing, edit `button-motion` in `app/globals.css`. FAQ answers slide open and closed. The phone menu fades and slides in, with its links following one after another.
 - 2026-12-24: Removed the "pass under the Start/Finish arch three times" text and the arch drawing from The Course, at Richard's request. The section is now the course text and MapMyRun button beside the map.

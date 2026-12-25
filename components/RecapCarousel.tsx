@@ -31,6 +31,24 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
     return () => removeEventListener("resize", updateArrows);
   }, [updateArrows]);
 
+  // With a mouse or trackpad the row is not a native scroller (see the class list below), so
+  // the browser never hands a page scroll to it. Mostly-sideways wheel and trackpad movement
+  // moves the photos; anything mostly up or down is left alone and scrolls the page.
+  useEffect(() => {
+    const t = track.current;
+    if (!t || !matchMedia("(pointer: fine)").matches) return;
+    const onWheel = (e: WheelEvent) => {
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? t.clientWidth : 1;
+      const dx = (e.deltaX || (e.shiftKey ? e.deltaY : 0)) * unit;
+      const dy = e.shiftKey ? 0 : e.deltaY * unit;
+      if (Math.abs(dx) <= Math.abs(dy)) return;
+      e.preventDefault();
+      t.scrollLeft += dx;
+    };
+    t.addEventListener("wheel", onWheel, { passive: false });
+    return () => t.removeEventListener("wheel", onWheel);
+  }, []);
+
   // Clips play silently, only while they're on screen, and never with reduced motion on.
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -65,6 +83,13 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
     t.scrollBy({ left: t.clientWidth * 0.7 * direction, behavior: instant ? "instant" : "smooth" });
   }
 
+  // Left and right arrow keys move the row when it has keyboard focus.
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
+  }
+
   const arrowClass =
     "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white button-motion enabled:hover:bg-ink enabled:hover:text-white disabled:cursor-default disabled:opacity-30";
 
@@ -89,10 +114,11 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
       <div
         ref={track}
         onScroll={updateArrows}
+        onKeyDown={onKeyDown}
         tabIndex={0}
         role="group"
         aria-label="2026 photos and videos"
-        className="flex snap-x snap-proximity gap-2 overflow-x-auto scroll-px-gutter px-gutter [scrollbar-width:none] md:gap-4 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-proximity gap-2 overflow-x-auto scroll-px-gutter px-gutter [scrollbar-width:none] pointer-fine:snap-none pointer-fine:overflow-hidden md:gap-4 [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item) =>
           item.video ? (
