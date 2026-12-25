@@ -1,0 +1,6 @@
+# Private project materials: never upload to Vercel
+/public/*.zip
+/public/design-context.md
+.shipstudio/
+.shipstudio-team/
+.env*
