@@ -54,11 +54,7 @@ export default async function Home() {
       <Why content={content} />
       <Weekend content={content} />
       <Course content={content} />
-      {/* What You Get and Giving back share this wrapper so their rows can stack */}
-      <div>
-        <WhatYouGet content={content} />
-        <Giving content={content} />
-      </div>
+      <WhatYouGet content={content} after={<Giving content={content} />} />
       <Faq content={content} />
       <Partners content={content} />
       <Recap content={content} />
