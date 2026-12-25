@@ -66,7 +66,7 @@ export function RecapCarousel({ headline, items }: { headline: string; items: It
   }
 
   const arrowClass =
-    "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white wipe wipe-ink enabled:hover:text-white disabled:cursor-default disabled:opacity-30";
+    "flex size-14 cursor-pointer items-center justify-center rounded-[4px] border-2 border-ink bg-white button-motion enabled:hover:bg-ink enabled:hover:text-white disabled:cursor-default disabled:opacity-30";
 
   return (
     <>

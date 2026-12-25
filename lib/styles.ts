@@ -12,11 +12,11 @@ export const textLink =
 
 // Outlined button ("View the route on MapMyRun")
 export const outlineButton =
-  "flex min-h-14 items-center justify-center rounded-[4px] border-2 border-ink bg-white px-4 py-2 text-center text-button font-bold wipe wipe-ink hover:text-white sm:px-7 sm:whitespace-nowrap";
+  "flex min-h-14 items-center justify-center rounded-[4px] border-2 border-ink bg-white px-4 py-2 text-center text-button font-bold button-motion hover:bg-ink hover:text-white sm:px-7 sm:whitespace-nowrap";
 
 // Green Register button
 export const registerButton =
-  "flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green font-extrabold whitespace-nowrap text-white wipe wipe-white hover:text-green";
+  "flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green font-extrabold whitespace-nowrap text-white button-motion hover:bg-white hover:text-green";
 
 // Body copy
 export const body = "text-body leading-[1.5] text-pretty";

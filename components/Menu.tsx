@@ -148,7 +148,7 @@ export function MenuProvider({
               href={register.url}
               target="_blank"
               rel="noopener"
-              className="flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green text-button font-extrabold text-white wipe wipe-white hover:text-green"
+              className="flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green text-button font-extrabold text-white button-motion hover:bg-white hover:text-green"
             >
               {register.label}
             </a>

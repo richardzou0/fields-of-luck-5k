@@ -110,31 +110,16 @@ body {
   }
 }
 
-/* Button hover: a fill rises from the bottom, and the button presses in slightly when clicked.
-   Pick the fill color with wipe-ink or wipe-white. */
-@utility wipe {
-  background-image: linear-gradient(var(--wipe-color, var(--color-ink)), var(--wipe-color, var(--color-ink)));
-  background-repeat: no-repeat;
-  background-origin: border-box;
-  background-position: 50% 100%;
-  background-size: 100% 0%;
+/* Buttons fade smoothly into their hover colors and press in slightly when clicked */
+@utility button-motion {
   transition:
-    background-size 0.45s var(--ease-rise),
+    background-color 0.3s ease-out,
     color 0.3s ease-out,
     border-color 0.3s ease-out,
     scale 0.15s ease-out;
-  &:hover:not(:disabled) {
-    background-size: 100% 100%;
-  }
   &:active:not(:disabled) {
     scale: 0.97;
   }
-}
-@utility wipe-ink {
-  --wipe-color: var(--color-ink);
-}
-@utility wipe-white {
-  --wipe-color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
