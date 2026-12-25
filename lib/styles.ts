@@ -16,7 +16,7 @@ export const outlineButton =
 
 // Green Register button
 export const registerButton =
-  "flex h-14 items-center justify-center rounded-[4px] bg-green font-extrabold whitespace-nowrap text-white wipe wipe-ink";
+  "flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green font-extrabold whitespace-nowrap text-white wipe wipe-white hover:text-green";
 
 // Body copy
 export const body = "text-body leading-[1.5] text-pretty";

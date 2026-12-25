@@ -61,7 +61,7 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
             href={register.url}
             target="_blank"
             rel="noopener"
-            className="ml-1.5 inline-flex h-12 items-center justify-center rounded-[4px] bg-green px-7 text-[1.125rem] font-extrabold whitespace-nowrap text-white wipe wipe-ink"
+            className="ml-1.5 inline-flex h-12 items-center justify-center rounded-[4px] border-2 border-green bg-green px-7 text-[1.125rem] font-extrabold whitespace-nowrap text-white wipe wipe-white hover:text-green"
           >
             {register.label}
           </a>
@@ -82,7 +82,7 @@ export function RegisterBar({ register }: { register: Register }) {
         href={register.url}
         target="_blank"
         rel="noopener"
-        className="flex h-14 items-center justify-center rounded-[4px] bg-green text-button font-extrabold text-white wipe wipe-ink"
+        className="flex h-14 items-center justify-center rounded-[4px] border-2 border-green bg-green text-button font-extrabold text-white wipe wipe-white hover:text-green"
       >
         {register.label}
       </a>
