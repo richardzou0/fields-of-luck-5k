@@ -15,7 +15,7 @@
 
 ## Components
 - **Header** (`components/SiteHeader.tsx`): logo, menu and Register. On desktop it turns white once you start scrolling. On phones, a bar with Register and the menu button sticks to the bottom after the hero's Register button scrolls away.
-- **Phone menu** (`components/Menu.tsx`): full screen, fades in, closes with Escape, works by keyboard.
+- **Phone menu** (`components/Menu.tsx`): full screen, fades in while the menu icon turns into an X, closes with Escape, works by keyboard.
 - **Footer** (`components/SiteFooter.tsx`): links, email signup, copyright and photo credit.
 - **Sections** (`components/sections/`): one file per section on the home page.
 - **Forms** (`components/Forms.tsx`, `app/actions.ts`): contact form and footer signup.
@@ -48,6 +48,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-25: Phone menu: the hamburger icon turns into an X as the menu opens, and back as it closes.
 - 2026-12-25: The 2026 recap row shows photos only. The three video clips (start arch, leaving the start, cheering) and their files were removed; the originals are still in the build materials folder.
 - 2026-12-25: Menu and footer links to a section (like 2026 Recap) now scroll straight there from where you are. Clicking the same link twice works, and coming from the Partners page lands directly on the section instead of scrolling down from the top.
 - 2026-12-25: Link hovers: underlined links (Get directions, Get in touch., recap and news links, links inside text) slide their line away to the right and redraw it from the left. Header and footer menu links draw a line in from the left. Edit `line-link` and `line-hover` in `app/globals.css` to change them.

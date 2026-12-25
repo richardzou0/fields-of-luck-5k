@@ -14,6 +14,9 @@ export const useOpenMenu = () => useContext(MenuContext);
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+const lineMotion =
+  "origin-center transition-[translate,rotate] duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] [transform-box:fill-box] starting:translate-y-0 starting:rotate-0 motion-reduce:transition-none";
+
 export function MenuProvider({
   logo,
   menu,
@@ -92,10 +95,8 @@ export function MenuProvider({
           aria-label="Menu"
           aria-hidden={!open}
           tabIndex={-1}
-          className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none transition-[opacity,translate] motion-reduce:transition-none ${
-            open
-              ? "duration-300 ease-out starting:-translate-y-3 starting:opacity-0"
-              : "pointer-events-none -translate-y-3 opacity-0 duration-200 ease-in"
+          className={`fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none transition-opacity motion-reduce:transition-none ${
+            open ? "duration-300 ease-out starting:opacity-0" : "pointer-events-none opacity-0 duration-200 ease-in"
           }`}
         >
           <div className="flex h-16 shrink-0 items-center justify-between px-gutter">
@@ -106,8 +107,11 @@ export function MenuProvider({
               onClick={() => close(true)}
               className="-mr-2.5 flex size-11 cursor-pointer items-center justify-center"
             >
+              {/* Sits exactly where the menu button was: its two lines turn into an X as the
+                  menu opens, and back into the menu icon as it closes. */}
               <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M5 5l14 14M19 5L5 19" />
+                <path d="M3 8h18" className={`${lineMotion} ${open ? "translate-y-1 rotate-45" : ""}`} />
+                <path d="M3 16h18" className={`${lineMotion} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
               </svg>
             </button>
           </div>
