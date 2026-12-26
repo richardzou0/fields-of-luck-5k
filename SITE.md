@@ -46,8 +46,10 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Find a new home for the 2026 photo gallery (the link still points to the old Squarespace site).
 - Connect Sanity so Jason can edit without code.
 - Test in Safari, Firefox and on a real iPhone.
+- The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).
 - 2026-12-25: Phones: the bottom Register bar slides up and fades in when the hero's Register button scrolls away, and slides back down when you return to the top.
 - 2026-12-25: The desktop header's white background now fades in (and out) over half a second when you start scrolling, instead of switching on instantly.
 - 2026-12-25: Phone menu: the hamburger icon turns into an X as the menu opens, and back as it closes. The X appears exactly where the tapped menu button was: bottom right when opened from the Register bar (under the thumb), top right when opened from the header.

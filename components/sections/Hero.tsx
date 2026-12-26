@@ -5,6 +5,9 @@ import { HeroVideo } from "@/components/HeroVideo";
 
 export function Hero({ content }: { content: SiteContent }) {
   const { hero, race } = content;
+  // "Sunday, March 14, 2027" shows as "Sunday" over "March 14, 2027" on phones and tablets,
+  // and "Sunday March 14, 2027" on one line on desktop.
+  const [weekday, ...restOfDate] = race.dateLong.split(", ");
 
   const {
     props: { srcSet: wide },
@@ -43,7 +46,10 @@ export function Hero({ content }: { content: SiteContent }) {
         <div className="nav:pr-col nav:pl-gutter">
           <p className="mb-2 text-tagline leading-[1.2] font-bold">{hero.tagline}</p>
           <p className={`${display} text-date leading-[0.95] nav:leading-[0.88] nav:whitespace-nowrap`}>
-            {race.dateLong}
+            {weekday}
+            <br className="nav:hidden" />
+            <span className="hidden nav:inline"> </span>
+            {restOfDate.join(", ")}
           </p>
         </div>
         <div className="nav:flex nav:items-end nav:justify-between nav:gap-6 nav:pr-gutter nav:pl-col">
