@@ -48,6 +48,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Test in Safari, Firefox and on a real iPhone.
 
 ## Recent Changes
+- 2026-12-25: The desktop header's white background now fades in (and out) over half a second when you start scrolling, instead of switching on instantly.
 - 2026-12-25: Phone menu: the hamburger icon turns into an X as the menu opens, and back as it closes. The X appears exactly where the tapped menu button was: bottom right when opened from the Register bar (under the thumb), top right when opened from the header.
 - 2026-12-25: The 2026 recap row shows photos only. The three video clips (start arch, leaving the start, cheering) and their files were removed; the originals are still in the build materials folder.
 - 2026-12-25: Menu and footer links to a section (like 2026 Recap) now scroll straight there from where you are. Clicking the same link twice works, and coming from the Partners page lands directly on the section instead of scrolling down from the top.
