@@ -74,6 +74,7 @@
 }
 
 html {
+  scroll-padding-top: 4rem; /* room for the pinned header */
   scroll-padding-bottom: 5rem; /* room for the pinned Register bar on phones */
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
@@ -81,7 +82,7 @@ html {
 
 @media (width >= 68.75rem) {
   html {
-    scroll-padding-top: 5rem; /* room for the pinned header on desktop */
+    scroll-padding-top: 5rem;
     scroll-padding-bottom: 0;
   }
 }

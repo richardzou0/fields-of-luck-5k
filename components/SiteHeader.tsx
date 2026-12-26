@@ -33,11 +33,11 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
 
   return (
     <header
-      className={`relative z-30 h-16 nav:sticky nav:top-0 nav:h-20 ${isHome ? "-mb-16 nav:-mb-20" : "bg-white"}`}
+      className={`sticky top-0 z-30 h-16 nav:h-20 ${isHome ? "-mb-16 nav:-mb-20" : "bg-white"}`}
     >
       <div
         aria-hidden="true"
-        className={`absolute inset-0 hidden bg-white transition-opacity duration-500 ease-out motion-reduce:transition-none nav:block ${solid ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-white transition-opacity duration-500 ease-out motion-reduce:transition-none ${solid ? "opacity-100" : "opacity-0"}`}
       />
       <div className="relative flex h-full items-center justify-between gap-6 px-gutter">
         <SmartLink href="/#home" className="flex min-h-11 items-center">
