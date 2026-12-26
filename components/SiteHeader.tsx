@@ -78,9 +78,16 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
 // Phones: once the hero's Register button is gone, Register and the menu stay pinned to the bottom.
 export function RegisterBar({ register }: { register: Register }) {
   const show = usePastHero("[data-hero]");
-  if (!show) return null;
+  // Always in the page; it slides up into view when shown and back down out of view when not.
+  // Hidden, it is also invisible, so it can't be tabbed to.
   return (
-    <div data-menu-bar className="sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_3.5rem] gap-2 bg-white px-gutter py-2.5 nav:hidden">
+    <div
+      data-menu-bar
+      aria-hidden={!show}
+      className={`sticky bottom-0 z-30 grid grid-cols-[minmax(0,1fr)_3.5rem] gap-2 bg-white px-gutter py-2.5 transition-[translate,opacity,visibility] duration-400 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none nav:hidden ${
+        show ? "visible translate-y-0 opacity-100" : "invisible translate-y-full opacity-0"
+      }`}
+    >
       <a
         href={register.url}
         target="_blank"
