@@ -7,6 +7,8 @@ export type Photo = {
   width: number;
   height: number;
   alt: string;
+  // From the hotspot set in Sanity, as a CSS object-position like "50% 30%"
+  position?: string;
 };
 
 // The same photo cropped twice: phone (portrait-ish) and desktop (landscape-ish).
@@ -63,13 +65,13 @@ export const site = {
       width: 1170,
       height: 1932,
       alt: "Runners on the path beside rows of orange ranunculus",
-    },
+    } as Photo,
     videoPoster: {
       src: "/images/photos/hero-video-poster.jpg",
       width: 1600,
       height: 900,
       alt: "Rows of orange ranunculus under a wide sky, with runners on the path",
-    },
+    } as Photo,
     video: "/video/hero-drone-loop.mp4",
   },
 

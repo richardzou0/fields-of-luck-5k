@@ -98,6 +98,7 @@ export function RecapCarousel({ headline, items }: { headline: string; items: Ph
             height={item.height}
             alt={item.alt}
             sizes={item.width > item.height ? "(min-width: 768px) 58vw, 300px" : "(min-width: 768px) 29vw, 300px"}
+            style={item.position ? { objectPosition: item.position } : undefined}
             className={`${itemClass} ${shape(item)}`}
           />
         ))}

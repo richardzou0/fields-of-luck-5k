@@ -5,6 +5,13 @@
   Type sizes grow smoothly from the phone design (390 px wide) to the desktop
   design (1440 px wide), and stop growing at 1680 px.
 */
+/* Fonts, loaded in app/(site)/layout.tsx. "inline" so each element resolves them itself:
+   the font variables are set on the site wrapper, not on the page root. */
+@theme inline {
+  --font-sans: var(--font-sofia), Arial, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
+}
+
 @theme {
   /* Colors */
   --color-ink: #10211a;
@@ -17,10 +24,6 @@
   --color-focus: #1b5fd0;
   --color-error: #b3261e;
   --color-error-on-ink: #ffb4ab;
-
-  /* Fonts (set up in app/layout.tsx) */
-  --font-sans: var(--font-sofia), Arial, sans-serif;
-  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
 
   /* Below this width the site uses the phone header and menu button */
   --breakpoint-nav: 68.75rem;

@@ -11,10 +11,10 @@ export function Hero({ content }: { content: SiteContent }) {
 
   const {
     props: { srcSet: wide },
-  } = getImageProps({ ...hero.videoPoster, sizes: "100vw" });
+  } = getImageProps({ src: hero.videoPoster.src, width: hero.videoPoster.width, height: hero.videoPoster.height, alt: "", sizes: "100vw" });
   const {
     props: { srcSet: tall, ...rest },
-  } = getImageProps({ ...hero.phone, sizes: "100vw" });
+  } = getImageProps({ src: hero.phone.src, width: hero.phone.width, height: hero.phone.height, alt: hero.phone.alt, sizes: "100vw" });
 
   return (
     <section id="home" className="relative flex min-h-[max(600px,100svh)] flex-col">
@@ -29,7 +29,11 @@ export function Hero({ content }: { content: SiteContent }) {
             alt={hero.phone.alt}
             loading="eager"
             fetchPriority="high"
-            className="absolute inset-0 size-full object-cover object-top"
+            // A hotspot chosen in Sanity overrides the top-aligned crop, separately for each photo.
+            style={{ "--focus-phone": hero.phone.position, "--focus-wide": hero.videoPoster.position } as React.CSSProperties}
+            className={`absolute inset-0 size-full object-cover object-top ${hero.phone.position ? "[object-position:var(--focus-phone)]" : ""} ${
+              hero.videoPoster.position ? "[@media(min-width:1024px)_and_(orientation:landscape)]:[object-position:var(--focus-wide)]!" : ""
+            }`}
           />
         </picture>
         <HeroVideo src={hero.video} label={hero.videoPoster.alt} />

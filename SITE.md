@@ -19,9 +19,22 @@
 - **Footer** (`components/SiteFooter.tsx`): links, email signup, copyright and photo credit.
 - **Sections** (`components/sections/`): one file per section on the home page.
 - **Forms** (`components/Forms.tsx`, `app/actions.ts`): contact form and footer signup.
+- **Editor** (`sanity.config.ts`, `sanity/`, `app/studio/`): the Sanity editor at /studio. `sanity/schemaTypes/` defines the fields, `sanity/structure.ts` the content list, `sanity/presentation.ts` which page each document appears on.
+- **Content loading** (`lib/content.ts`): fetches the six Sanity documents and turns them into what the sections use.
 
 ## Where the words and photos live
-All copy, links, photos and alt text are in **`content/site.ts`**, copied word for word from `content.json`. Edit there for now. When Sanity is connected, Jason will edit the same content in the editor instead.
+All copy, links, photos and alt text are edited in **Sanity**, at **`/studio`** on the site (for example fieldsofluckrun.com/studio). Sign in with a Sanity account that's a member of the "Fields of Luck 5K" project.
+
+- **Edit the site** (opens first): the real website with click-to-edit. Hover over any text to outline it, click it, and the field opens beside the page. Changes show in the preview as you type; nothing goes live until you press **Publish**.
+- **All content**: the same content as forms, grouped as Race details, Home sections, FAQ, Partners, 2026 Recap and Site settings.
+- FAQ questions, partners, recap photos and news links can be added, removed and dragged into order. Every photo needs alt text.
+- Photos: drag the hotspot (the circle) to choose what stays in frame when a photo is cropped. Photos with a separate phone crop have a "Phone crop" field; leave it empty to use the main photo.
+- In longer text, `**bold**` makes bold and `[link text](https://…)` makes a link. `{registerUrl}` stands for the Register link from Race details.
+- Publishing refreshes the live site within a few seconds (a signed webhook calls `/api/revalidate`).
+
+`content/site.ts` still holds the original content. The site falls back to it if Sanity can't be reached or a document is missing, and `scripts/import-content-to-sanity.mjs` was used to move it into Sanity.
+
+**Settings** (in `.env.local` locally and in Vercel): `NEXT_PUBLIC_SANITY_PROJECT_ID` (u1a2ilg5), `NEXT_PUBLIC_SANITY_DATASET` (production), `SANITY_API_READ_TOKEN` (read-only, for previews), `SANITY_REVALIDATE_SECRET` (shared with the webhook). The dataset is public, so contact messages and signups must never be stored in Sanity.
 
 The race date, start time, venue address and Register link are each entered once and reused. **These places spell out dates or times inside sentences and must be updated by hand each year:**
 - Race Weekend: packet pickup days and times, race-day schedule, "Race day: Sunday, March 14"
@@ -44,11 +57,13 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - Decide where contact messages and signups go.
 - Approve the form messages, including the proposed failure wording.
 - Find a new home for the 2026 photo gallery (the link still points to the old Squarespace site).
-- Connect Sanity so Jason can edit without code.
+- Invite Jason to the Sanity project (sanity.io/manage → Fields of Luck 5K → Members, Editor role).
+- When the domain moves to fieldsofluckrun.com, update the Sanity webhook address to `https://www.fieldsofluckrun.com/api/revalidate`.
 - Test in Safari, Firefox and on a real iPhone.
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-26: Connected Sanity. The editor lives at `/studio` and opens on the live site with click-to-edit. All content and 30 photos were moved into Sanity; the site reads from it and refreshes when content is published.
 - 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).
 - 2026-12-25: Phones: the bottom Register bar slides up and fades in when the hero's Register button scrolls away, and slides back down when you return to the top.
 - 2026-12-25: The desktop header's white background now fades in (and out) over half a second when you start scrolling, instead of switching on instantly.
@@ -65,5 +80,5 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 
 ## How to Customize
 - **Change colors, fonts or type sizes:** edit the tokens at the top of `app/globals.css`. Every section uses them.
-- **Change words, links or photos:** edit `content/site.ts`.
-- **Add a photo:** put it in `public/images/photos/`, then point to it in `content/site.ts` with its width, height and alt text.
+- **Change words, links or photos:** go to `/studio`, click the text or photo on the page, edit, then Publish.
+- **Add a new editable field:** add it to the schema in `sanity/schemaTypes/`, then use it in the section component.

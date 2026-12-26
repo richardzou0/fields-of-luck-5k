@@ -3,7 +3,7 @@ import { getContent } from "@/lib/content";
 import { PartnersPage } from "@/components/sections/Partners";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { site } = await getContent();
+  const { site } = await getContent({ stega: false });
   return {
     title: site.partnersTabTitle,
     alternates: { canonical: "/partners" },
