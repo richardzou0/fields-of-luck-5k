@@ -28,12 +28,11 @@ function usePastHero(selector: string) {
 }
 
 export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuItem[]; register: Register }) {
-  const isHome = usePathname() === "/";
   const solid = usePastHero("[data-hero-top]");
 
   return (
     <header
-      className={`sticky top-0 z-30 h-16 nav:h-20 ${isHome ? "-mb-16 nav:-mb-20" : "bg-white"}`}
+      className="sticky top-0 z-30 h-16 bg-white nav:h-20 with-hero:-mb-16 with-hero:bg-transparent nav:with-hero:-mb-20"
     >
       <div
         aria-hidden="true"

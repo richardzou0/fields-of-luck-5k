@@ -66,6 +66,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - 2026-12-26: Connected Sanity. The editor lives at `/studio` and opens on the live site with click-to-edit. All content and 30 photos were moved into Sanity; the site reads from it and refreshes when content is published.
 - 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).
 - 2026-12-25: Phones: the bottom Register bar slides up and fades in when the hero's Register button scrolls away, and slides back down when you return to the top.
+- 2026-12-26: Fixed the home page header showing white at the top of the live site after a Sanity publish. It's see-through over the hero again.
 - 2026-12-26: The phone header now stays pinned to the top too, and fades to white like the desktop one.
 - 2026-12-25: The desktop header's white background now fades in (and out) over half a second when you start scrolling, instead of switching on instantly.
 - 2026-12-25: Phone menu: the hamburger icon turns into an X as the menu opens, and back as it closes. The X appears exactly where the tapped menu button was: bottom right when opened from the Register bar (under the thumb), top right when opened from the header.

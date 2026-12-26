@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Pages that open with the full-bleed hero (the home page) */
+@custom-variant with-hero (body:has([data-hero-top]) &);
+
 /*
   Fields of Luck design tokens. Change a value here and it changes everywhere.
   Type sizes grow smoothly from the phone design (390 px wide) to the desktop
