@@ -46,5 +46,6 @@ next-env.d.ts
 # Private project materials: kept on this computer, never published
 /public/*.zip
 /public/design-context.md
+/public/*.docx
 .shipstudio-team/threads/
 .claude/settings.local.json

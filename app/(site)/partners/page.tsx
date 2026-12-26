@@ -7,8 +7,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: site.partnersTabTitle,
     alternates: { canonical: "/partners" },
-    openGraph: { title: site.partnersTabTitle, url: "/partners" },
-    twitter: { title: site.partnersTabTitle },
+    // Page-level openGraph replaces the layout's whole block, so the share image is repeated here.
+    openGraph: {
+      title: site.partnersTabTitle,
+      url: "/partners",
+      images: [{ url: site.shareImage.src, width: site.shareImage.width, height: site.shareImage.height, alt: site.shareImage.alt }],
+    },
+    twitter: { title: site.partnersTabTitle, images: [site.shareImage.src] },
   };
 }
 
