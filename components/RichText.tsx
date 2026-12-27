@@ -3,7 +3,7 @@ import { PassesLink } from "@/components/PassesLink";
 import { SmartLink } from "@/components/SmartLink";
 
 // Copy can contain **bold** and [links](url). Everything else is plain text.
-// A link to "#passes" opens the spectator pass form instead of going anywhere.
+// A link to "#discount" opens the group discount form instead of going anywhere.
 export function RichText({ text, registerUrl }: { text: string; registerUrl: string }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return (
@@ -14,7 +14,7 @@ export function RichText({ text, registerUrl }: { text: string; registerUrl: str
         const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (link) {
           const href = link[2].replace("{registerUrl}", registerUrl);
-          if (href === "#passes") {
+          if (href === "#discount") {
             return (
               <PassesLink key={i} className="font-bold whitespace-nowrap line-link">
                 {link[1]}

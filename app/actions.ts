@@ -80,7 +80,7 @@ export async function sendPasses(data: FormData): Promise<FormResult> {
     return { ok: false, message: formMessages.sendFailed };
   }
   return deliver(
-    `Spectator passes: ${name}, ${people}`,
+    `Group discount: ${name}, ${people}`,
     { name, email, people: String(people) },
     formMessages.passesEmail,
   );

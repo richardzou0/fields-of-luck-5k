@@ -205,9 +205,9 @@ export const site = {
       },
       {
         question: "Can friends and family watch?",
-        answer: "Yes. Spectators need a spectator pass to enter The Flower Fields. [Get passes here.](#passes)",
+        answer: "Yes. Spectators need a spectator pass to enter The Flower Fields. [Get passes here.]({registerUrl})",
       },
-      { question: "Are there family or group discounts?", answer: "Yes. [Email us](#contact) to ask." },
+      { question: "Are there family or group discounts?", answer: "Yes. [Email us](#discount) to ask." },
       {
         question: "What happens after the race?",
         answer: "Water and fruit at the finish, and food and drink vendors at the post-race Expo at the Pavilion Stage.",
@@ -305,13 +305,13 @@ export const formMessages = {
   contactSent: "Thanks. Your message is on its way.",
   signupDone: "You’re signed up.",
   peopleMissing: "Enter how many people.",
-  // Spectator pass form, opened by any "#passes" link in the copy
-  passesHeadline: "Spectator passes",
+  // Family and group discount form, opened by any "#discount" link in the copy
+  passesHeadline: "Group discounts",
   passesPeople: "How many people?",
   passesButton: "Send",
   passesSent: "Thanks! A discount code is on the way.",
   // Emailed to the visitor right after they send the form
-  passesEmail: "Thanks for your interest in Fields of Luck 5K spectator passes. A discount code is on the way.",
+  passesEmail: "Thanks for asking about Fields of Luck 5K group discounts. A discount code is on the way.",
   // Proposed. Shown when nothing could be sent, including while no destination is set up.
   sendFailed: "Sorry, that didn’t send. Please try again later.",
 };

@@ -8,7 +8,7 @@ import { headline } from "@/lib/styles";
 
 const noop = () => () => {};
 
-// A "#passes" link in the copy opens the spectator pass form in a box over the page.
+// A "#discount" link in the copy opens the group discount form in a box over the page.
 export function PassesLink({ children, className }: { children: React.ReactNode; className: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const button = useRef<HTMLButtonElement>(null);
