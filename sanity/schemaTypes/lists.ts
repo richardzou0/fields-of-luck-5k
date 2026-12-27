@@ -28,7 +28,7 @@ export const faq = defineType({
               title: "Answer",
               type: "text",
               rows: 4,
-              description: "**bold** and [link text](address) work here. Write {registerUrl} for the Register link.",
+              description: "**bold** and [link text](address) work here. Write {registerUrl} for the Register link, or #passes for the spectator pass form.",
               validation: (rule) => rule.required(),
             }),
             defineField({ name: "linkAfter", title: "Link under the answer", type: "link" }),

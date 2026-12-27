@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { sendContact, sendSignup, type FormResult } from "@/app/actions";
+import { sendContact, sendPasses, sendSignup, type FormResult } from "@/app/actions";
 import { formMessages } from "@/content/site";
 
 type Errors = Record<string, string>;
@@ -12,12 +12,14 @@ const fieldClass =
 
 function check(name: string, value: string, type: string) {
   const v = value.trim();
+  if (name === "people") return /^\d+$/.test(v) && +v >= 1 && +v <= 50 ? "" : formMessages.peopleMissing;
   if (!v) return name === "name" ? formMessages.nameMissing : name === "message" ? formMessages.messageMissing : formMessages.emailMissing;
   if (type === "email" && !EMAIL.test(v)) return formMessages.emailInvalid;
   return "";
 }
 
-function useForm(action: (data: FormData) => Promise<FormResult>) {
+// `prefix` keeps element IDs unique when two forms on a page share field names.
+function useForm(action: (data: FormData) => Promise<FormResult>, prefix = "") {
   const form = useRef<HTMLFormElement>(null);
   const done = useRef<HTMLParagraphElement>(null);
   const [errors, setErrors] = useState<Errors>({});
@@ -63,7 +65,7 @@ function useForm(action: (data: FormData) => Promise<FormResult>) {
   }
 
   const describe = (name: string) =>
-    errors[name] ? { "aria-invalid": true as const, "aria-describedby": `${name}-error` } : {};
+    errors[name] ? { "aria-invalid": true as const, "aria-describedby": `${prefix}${name}-error` } : {};
 
   // Hidden from people; only bots fill it in.
   const spamFields = (
@@ -183,6 +185,62 @@ export function SignupForm({ label, placeholder, button }: { label: string; plac
         </p>
       )}
       <p role="alert" className="text-[1rem] leading-[1.35] font-bold text-error-on-ink empty:hidden">
+        {failed}
+      </p>
+    </form>
+  );
+}
+
+export function PassesForm() {
+  const { form, done, errors, failed, sent, pending, onSubmit, onInput, describe, spamFields } = useForm(sendPasses, "passes-");
+
+  if (sent) {
+    return (
+      <p ref={done} tabIndex={-1} className="text-[1.25rem] leading-[1.4] font-bold outline-none">
+        {formMessages.passesSent}
+      </p>
+    );
+  }
+
+  const fields = [
+    { name: "name", label: "Name", type: "text", autoComplete: "name" },
+    { name: "email", label: "Email", type: "email", autoComplete: "email" },
+    { name: "people", label: formMessages.passesPeople, type: "number", autoComplete: "off" },
+  ];
+
+  return (
+    <form ref={form} noValidate onSubmit={onSubmit} onInput={onInput} className="relative flex flex-col gap-5">
+      {spamFields}
+      {fields.map((f) => (
+        <div key={f.name} className="flex flex-col gap-1.5">
+          <label htmlFor={`passes-${f.name}`} className="text-label font-bold">
+            {f.label}
+          </label>
+          <input
+            id={`passes-${f.name}`}
+            name={f.name}
+            type={f.type}
+            autoComplete={f.autoComplete}
+            {...(f.name === "people" ? { min: 1, max: 50, inputMode: "numeric" as const, defaultValue: "1" } : {})}
+            data-check
+            className={fieldClass}
+            {...describe(f.name)}
+          />
+          {errors[f.name] && (
+            <p id={`passes-${f.name}-error`} className="text-[1rem] leading-[1.35] font-bold text-error">
+              {errors[f.name]}
+            </p>
+          )}
+        </div>
+      ))}
+      <button
+        type="submit"
+        disabled={pending}
+        className="mt-1 h-14 cursor-pointer rounded-[4px] border-2 border-ink bg-ink text-button font-extrabold text-white button-motion hover:bg-white hover:text-ink disabled:cursor-wait disabled:opacity-70"
+      >
+        {formMessages.passesButton}
+      </button>
+      <p role="alert" className="-mt-2 text-[1rem] leading-[1.35] font-bold text-error empty:hidden">
         {failed}
       </p>
     </form>

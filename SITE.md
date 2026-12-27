@@ -45,16 +45,18 @@ The race date, start time, venue address and Register link are each entered once
 - Footer: "© 2027"
 
 ## Forms
-The forms check what's typed, then send it to a webhook address set in the hosting settings:
-- `CONTACT_FORM_WEBHOOK_URL` for the contact form
-- `SIGNUP_FORM_WEBHOOK_URL` for the email signup
+Three forms, all emailed to Jason (jason@titanium-racing.com) through FormSubmit (formsubmit.co):
+- **Contact form** at the bottom of the home page
+- **Email signup** in the footer
+- **Spectator passes**: a popup with name, email and how many people. It opens from any FAQ link written as `[link text](#passes)`. The visitor sees "Thanks! A discount code is on the way." and gets an email saying the same.
 
-Until those are set, both forms show "Sorry, that didn't send. Please try again later." They never show a thank-you unless the message really went through. Spam protection is invisible: a hidden field and a minimum time on the page.
+The address lives in the hosting setting `FORMS_EMAIL`, not in the code. The very first message sent makes FormSubmit email Jason an "Activate Form" link; nothing arrives until he clicks it. If sending fails, visitors see "Sorry, that didn't send. Please try again later." Spam protection is invisible: a hidden field and a minimum time on the page. The popup's wording is in `content/site.ts` under `formMessages`.
 
 ## Still to do before launch
 - Replace the 2026 course map placeholder (`public/images/course-map-2026-placeholder.png`).
 - Get the original logo (ideally SVG) for a sharper header logo and a proper favicon.
-- Decide where contact messages and signups go.
+- Jason clicks FormSubmit's "Activate Form" email after the first form is sent.
+- In Sanity, change the FAQ answer's link to `[Get passes here.](#passes)` so it opens the spectator pass popup.
 - Approve the form messages, including the proposed failure wording.
 - Find a new home for the 2026 photo gallery (the link still points to the old Squarespace site).
 - Invite Jason to the Sanity project (sanity.io/manage → Fields of Luck 5K → Members, Editor role).
@@ -66,6 +68,7 @@ Until those are set, both forms show "Sorry, that didn't send. Please try again 
 - 2026-12-26: Connected Sanity. The editor lives at `/studio` and opens on the live site with click-to-edit. All content and 30 photos were moved into Sanity; the site reads from it and refreshes when content is published.
 - 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).
 - 2026-12-25: Phones: the bottom Register bar slides up and fades in when the hero's Register button scrolls away, and slides back down when you return to the top.
+- 2026-12-26: Forms now email Jason. Added the spectator pass popup to the FAQ's "Get passes here." link.
 - 2026-12-26: QA pass. The Partners page now shows the hero photo when its link is shared. Word docs in `public/` are kept out of git and the live site.
 - 2026-12-26: Fixed the home page header showing white at the top of the live site after a Sanity publish. It's see-through over the hero again.
 - 2026-12-26: The phone header now stays pinned to the top too, and fades to white like the desktop one.

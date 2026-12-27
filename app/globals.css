@@ -83,6 +83,11 @@ html {
   overflow-x: clip;
 }
 
+/* The page behind an open popup stays put */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 @media (width >= 68.75rem) {
   html {
     scroll-padding-top: 5rem;

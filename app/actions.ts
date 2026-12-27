@@ -15,20 +15,40 @@ function looksLikeSpam(data: FormData) {
   return trap !== "" || !shownAt || Date.now() - shownAt < 1500;
 }
 
-// Messages and signups are posted as JSON to a webhook (Formspree, Zapier, Make, Slack and
-// most email services accept one). The addresses are set in the hosting settings:
-// CONTACT_FORM_WEBHOOK_URL and SIGNUP_FORM_WEBHOOK_URL. Until they are set, sending fails.
-async function deliver(url: string | undefined, payload: Record<string, string>): Promise<FormResult> {
-  if (!url) return { ok: false, message: formMessages.sendFailed };
+// Every form is emailed through FormSubmit (formsubmit.co) to the address in the hosting
+// setting FORMS_EMAIL, so the address never appears in the site's public code. The first
+// message ever sent makes FormSubmit email that address an "Activate Form" link; nothing is
+// delivered until it's clicked. Until FORMS_EMAIL is set, sending fails.
+// FormSubmit only accepts posts that name the page they came from. It's always the real
+// domain, so the activation keeps working when the site moves there.
+const SITE = "https://www.fieldsofluckrun.com/";
+
+async function deliver(
+  subject: string,
+  fields: Record<string, string>,
+  autoresponse?: string,
+): Promise<FormResult> {
+  const to = process.env.FORMS_EMAIL;
+  if (!to) return { ok: false, message: formMessages.sendFailed };
   try {
-    const res = await fetch(url, {
+    const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...payload, site: "fieldsofluckrun.com", sentAt: new Date().toISOString() }),
+      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE.slice(0, -1), Referer: SITE },
+      body: JSON.stringify({
+        ...fields,
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        ...(autoresponse ? { _autoresponse: autoresponse } : {}),
+      }),
       signal: AbortSignal.timeout(10_000),
     });
-    return res.ok ? { ok: true } : { ok: false, message: formMessages.sendFailed };
-  } catch {
+    const result = (await res.json().catch(() => null)) as { success?: string | boolean } | null;
+    if (res.ok && String(result?.success) === "true") return { ok: true };
+    console.error("Form not delivered", res.status, result);
+    return { ok: false, message: formMessages.sendFailed };
+  } catch (error) {
+    console.error("Form not delivered", error);
     return { ok: false, message: formMessages.sendFailed };
   }
 }
@@ -41,12 +61,27 @@ export async function sendContact(data: FormData): Promise<FormResult> {
   if (!name || !EMAIL.test(email) || !message || message.length > 5000 || name.length > 200) {
     return { ok: false, message: formMessages.sendFailed };
   }
-  return deliver(process.env.CONTACT_FORM_WEBHOOK_URL, { form: "contact", name, email, message });
+  return deliver(`Website message from ${name}`, { name, email, message });
 }
 
 export async function sendSignup(data: FormData): Promise<FormResult> {
   if (looksLikeSpam(data)) return { ok: false, message: formMessages.sendFailed };
   const email = String(data.get("signup") ?? "").trim();
   if (!EMAIL.test(email) || email.length > 320) return { ok: false, message: formMessages.sendFailed };
-  return deliver(process.env.SIGNUP_FORM_WEBHOOK_URL, { form: "signup", email });
+  return deliver("New email signup", { email });
+}
+
+export async function sendPasses(data: FormData): Promise<FormResult> {
+  if (looksLikeSpam(data)) return { ok: false, message: formMessages.sendFailed };
+  const name = String(data.get("name") ?? "").trim();
+  const email = String(data.get("email") ?? "").trim();
+  const people = Number(data.get("people"));
+  if (!name || name.length > 200 || !EMAIL.test(email) || !Number.isInteger(people) || people < 1 || people > 50) {
+    return { ok: false, message: formMessages.sendFailed };
+  }
+  return deliver(
+    `Spectator passes: ${name}, ${people}`,
+    { name, email, people: String(people) },
+    formMessages.passesEmail,
+  );
 }
