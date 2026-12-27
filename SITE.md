@@ -65,6 +65,7 @@ The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are se
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-27: The address bar no longer keeps a section name (like `#faq`) after you scroll away from that section. It goes back to the plain page address (`components/SectionAddress.tsx`).
 - 2026-12-26: Forms now send from the visitor's browser. FormSubmit was turning away sends from the hosting server (error 403), so nothing was delivered.
 - 2026-12-26: Connected Sanity. The editor lives at `/studio` and opens on the live site with click-to-edit. All content and 30 photos were moved into Sanity; the site reads from it and refreshes when content is published.
 - 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).

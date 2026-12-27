@@ -9,6 +9,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Partners } from "@/components/sections/Partners";
 import { Recap } from "@/components/sections/Recap";
 import { Contact } from "@/components/sections/Contact";
+import { SectionAddress } from "@/components/SectionAddress";
 import type { SiteContent } from "@/content/site";
 
 // Race details for search engines (Google's Event listing)
@@ -60,6 +61,7 @@ export default async function Home() {
       <Partners content={content} />
       <Recap content={content} />
       <Contact content={content} />
+      <SectionAddress />
     </>
   );
 }
