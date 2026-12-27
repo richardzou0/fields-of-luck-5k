@@ -18,7 +18,7 @@
 - **Phone menu** (`components/Menu.tsx`): full screen, fades in while the menu icon turns into an X, closes with Escape, works by keyboard.
 - **Footer** (`components/SiteFooter.tsx`): links, email signup, copyright and photo credit.
 - **Sections** (`components/sections/`): one file per section on the home page.
-- **Forms** (`components/Forms.tsx`, `app/actions.ts`): contact form and footer signup.
+- **Forms** (`components/Forms.tsx`, `lib/send.ts`): contact form, footer signup and the group discount popup.
 - **Editor** (`sanity.config.ts`, `sanity/`, `app/studio/`): the Sanity editor at /studio. `sanity/schemaTypes/` defines the fields, `sanity/structure.ts` the content list, `sanity/presentation.ts` which page each document appears on.
 - **Content loading** (`lib/content.ts`): fetches the six Sanity documents and turns them into what the sections use.
 
@@ -50,7 +50,7 @@ Three forms, all emailed to Jason (jason@titanium-racing.com) through FormSubmit
 - **Email signup** in the footer
 - **Group discounts**: a popup with name, email and how many people. It opens from any FAQ link written as `[link text](#discount)`, used in "Are there family or group discounts?". The visitor sees "Thanks! A discount code is on the way." and gets an email saying the same.
 
-The address lives in the hosting setting `FORMS_EMAIL`, not in the code. The very first message sent makes FormSubmit email Jason an "Activate Form" link; nothing arrives until he clicks it. If sending fails, visitors see "Sorry, that didn't send. Please try again later." Spam protection is invisible: a hidden field and a minimum time on the page. The popup's wording is in `content/site.ts` under `formMessages`.
+The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are sent from the visitor's browser, because FormSubmit blocks messages sent from hosting servers, so the address can be seen in the page's code. The very first message sent makes FormSubmit email Jason an "Activate Form" link, and the site shows the failure message for that one; nothing arrives until he clicks it. After activating, FormSubmit offers a random code to use instead of the address, which hides it. Put that code in the setting and redeploy. If sending fails, visitors see "Sorry, that didn't send. Please try again later." Spam protection is invisible: a hidden field and a minimum time on the page. The popup's wording is in `content/site.ts` under `formMessages`.
 
 ## Still to do before launch
 - Replace the 2026 course map placeholder (`public/images/course-map-2026-placeholder.png`).
@@ -65,6 +65,7 @@ The address lives in the hosting setting `FORMS_EMAIL`, not in the code. The ver
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-26: Forms now send from the visitor's browser. FormSubmit was turning away sends from the hosting server (error 403), so nothing was delivered.
 - 2026-12-26: Connected Sanity. The editor lives at `/studio` and opens on the live site with click-to-edit. All content and 30 photos were moved into Sanity; the site reads from it and refreshes when content is published.
 - 2026-12-25: Hero: removed the video pause/play button. The date drops the comma after Sunday and shows "Sunday" over "March 14, 2027" on phones and tablets (one line on desktop).
 - 2026-12-25: Phones: the bottom Register bar slides up and fades in when the hero's Register button scrolls away, and slides back down when you return to the top.

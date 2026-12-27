@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { sendContact, sendPasses, sendSignup, type FormResult } from "@/app/actions";
+import { sendContact, sendPasses, sendSignup, type FormResult } from "@/lib/send";
 import { formMessages } from "@/content/site";
 
 type Errors = Record<string, string>;

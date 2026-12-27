@@ -1,5 +1,3 @@
-"use server";
-
 import { formMessages } from "@/content/site";
 
 export type FormResult = { ok: true } | { ok: false; message: string };
@@ -16,24 +14,21 @@ function looksLikeSpam(data: FormData) {
 }
 
 // Every form is emailed through FormSubmit (formsubmit.co) to the address in the hosting
-// setting FORMS_EMAIL, so the address never appears in the site's public code. The first
-// message ever sent makes FormSubmit email that address an "Activate Form" link; nothing is
-// delivered until it's clicked. Until FORMS_EMAIL is set, sending fails.
-// FormSubmit only accepts posts that name the page they came from. It's always the real
-// domain, so the activation keeps working when the site moves there.
-const SITE = "https://www.fieldsofluckrun.com/";
-
+// setting NEXT_PUBLIC_FORMS_EMAIL. The visitor's browser sends it, because FormSubmit turns
+// away messages sent from hosting servers. The first message ever sent makes FormSubmit
+// email that address an "Activate Form" link; nothing is delivered until it's clicked.
+// Until the setting is there, sending fails.
 async function deliver(
   subject: string,
   fields: Record<string, string>,
   autoresponse?: string,
 ): Promise<FormResult> {
-  const to = process.env.FORMS_EMAIL;
+  const to = process.env.NEXT_PUBLIC_FORMS_EMAIL;
   if (!to) return { ok: false, message: formMessages.sendFailed };
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE.slice(0, -1), Referer: SITE },
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         ...fields,
         _subject: subject,
