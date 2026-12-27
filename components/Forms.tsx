@@ -136,7 +136,8 @@ export function ContactForm({ labels, button }: { labels: { name: string; email:
       >
         {button}
       </button>
-      <p role="alert" className="-mt-3 text-[1rem] leading-[1.35] font-bold text-error empty:hidden">
+      {/* Sits under the button without adding height, so the section doesn't grow */}
+      <p role="alert" className="absolute top-full left-0 mt-3 text-[1rem] leading-[1.35] font-bold text-error empty:hidden">
         {failed}
       </p>
     </form>
