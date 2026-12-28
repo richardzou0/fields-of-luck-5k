@@ -50,7 +50,7 @@ Three forms, all emailed to Jason (jason@titanium-racing.com) through FormSubmit
 - **Email signup** in the footer
 - **Group discounts**: a popup with name, email and how many people. It opens from any FAQ link written as `[link text](#discount)`, used in "Are there family or group discounts?". The visitor sees "Thanks! A discount code is on the way." and gets an email saying the same.
 
-The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are sent from the visitor's browser, because FormSubmit blocks messages sent from hosting servers, so the address can be seen in the page's code. The very first message sent makes FormSubmit email Jason an "Activate Form" link, and the site shows the failure message for that one; nothing arrives until he clicks it. After activating, FormSubmit offers a random code to use instead of the address, which hides it. Put that code in the setting and redeploy. If sending fails, visitors see "Sorry, that didn't send. Please try again later." Spam protection is invisible: a hidden field and a minimum time on the page. The popup's wording is in `content/site.ts` under `formMessages`.
+The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are sent from the visitor's browser, because FormSubmit blocks messages sent from hosting servers, so the address can be seen in the page's code. The very first message sent makes FormSubmit email Jason an "Activate Form" link, and the site shows the failure message for that one; nothing arrives until he clicks it. The setting now holds FormSubmit's random code for Jason's address instead of the address itself, so his email isn't visible. Activation is tied to the site's address: after the move to fieldsofluckrun.com, the first send will ask Jason to activate again. If sending fails, visitors see "Sorry, that didn't send. Please try again later." Spam protection is invisible: a hidden field and a minimum time on the page. The popup's wording is in `content/site.ts` under `formMessages`.
 
 ## Still to do before launch
 - Replace the 2026 course map placeholder (`public/images/course-map-2026-placeholder.png`).
@@ -65,6 +65,7 @@ The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are se
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-28: Forms now use FormSubmit's random code instead of Jason's email address, so his address is no longer in the site's code.
 - 2026-12-27: The contact form's "didn't send" line now sits under the Send button without making the section taller.
 - 2026-12-27: The address bar no longer keeps a section name (like `#faq`) after you scroll away from that section. It goes back to the plain page address (`components/SectionAddress.tsx`).
 - 2026-12-26: Forms now send from the visitor's browser. FormSubmit was turning away sends from the hosting server (error 403), so nothing was delivered.
