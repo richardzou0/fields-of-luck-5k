@@ -4,18 +4,19 @@ import { site as fallback, type Photo, type SiteContent } from "@/content/site";
 import { dataset, projectId } from "@/sanity/env";
 import { sanityFetch } from "@/sanity/lib/live";
 
-// Everything the site shows comes from these six Sanity documents.
+// Everything the site shows comes from these seven Sanity documents.
 const CONTENT_QUERY = `{
   "race": *[_id == "raceDetails"][0],
   "home": *[_id == "homePage"][0],
   "faq": *[_id == "faq"][0],
   "partners": *[_id == "partners"][0],
   "recap": *[_id == "recap"][0],
+  "gallery": *[_id == "gallery"][0],
   "settings": *[_id == "settings"][0]
 }`;
 
 type Doc = Record<string, unknown> | null;
-type Result = { race: Doc; home: Doc; faq: Doc; partners: Doc; recap: Doc; settings: Doc };
+type Result = { race: Doc; home: Doc; faq: Doc; partners: Doc; recap: Doc; gallery: Doc; settings: Doc };
 
 const images = createImageUrlBuilder({ projectId, dataset });
 
@@ -125,6 +126,7 @@ export async function getContent({ stega }: { stega?: boolean } = {}): Promise<S
     faq: or(result?.faq, fallback.faq),
     partners: partnersFrom(result?.partners ?? null),
     recap: or(result?.recap, fallback.recap),
+    gallery: { ...fallback.gallery, ...(result?.gallery as Partial<SiteContent["gallery"]> | null) },
     footer: or(settings.footer, fallback.footer),
   };
 }

@@ -11,6 +11,7 @@
 ## Pages
 - **Home** (`/`): the hero with the drone video (desktop) or still photo (phone), then Why, Race Weekend, The Course, What You Get, Giving Back, FAQ, Partners, 2026 Recap (a sideways row of 7 photos) and Contact.
 - **Partners** (`/partners`): partner logos with links, and the sponsor line.
+- **Gallery** (`/gallery`): the 250 photos from the 2026 race (by Toby Ogden), moved over from the old Squarespace gallery. Click a photo to view it full size; arrows, arrow keys or a swipe move through them. The recap's "Full 2026 photo gallery" link goes here.
 - The old address `/home` sends people to `/`.
 
 ## Components
@@ -20,14 +21,15 @@
 - **Sections** (`components/sections/`): one file per section on the home page.
 - **Forms** (`components/Forms.tsx`, `lib/send.ts`): contact form, footer signup and the group discount popup.
 - **Editor** (`sanity.config.ts`, `sanity/`, `app/studio/`): the Sanity editor at /studio. `sanity/schemaTypes/` defines the fields, `sanity/structure.ts` the content list, `sanity/presentation.ts` which page each document appears on.
-- **Content loading** (`lib/content.ts`): fetches the six Sanity documents and turns them into what the sections use.
+- **Gallery** (`components/GalleryGrid.tsx`): the photo grid and full-size viewer.
+- **Content loading** (`lib/content.ts`): fetches the seven Sanity documents and turns them into what the sections use.
 
 ## Where the words and photos live
 All copy, links, photos and alt text are edited in **Sanity**, at **`/studio`** on the site (for example fieldsofluckrun.com/studio). Sign in with a Sanity account that's a member of the "Fields of Luck 5K" project.
 
 - **Edit the site** (opens first): the real website with click-to-edit. Hover over any text to outline it, click it, and the field opens beside the page. Changes show in the preview as you type; nothing goes live until you press **Publish**.
-- **All content**: the same content as forms, grouped as Race details, Home sections, FAQ, Partners, 2026 Recap and Site settings.
-- FAQ questions, partners, recap photos and news links can be added, removed and dragged into order. Every photo needs alt text.
+- **All content**: the same content as forms, grouped as Race details, Home sections, FAQ, Partners, 2026 Recap, 2026 Gallery and Site settings.
+- FAQ questions, partners, recap photos, gallery photos and news links can be added, removed and dragged into order. Every photo needs alt text, except gallery photos, where it's optional.
 - Photos: drag the hotspot (the circle) to choose what stays in frame when a photo is cropped. Photos with a separate phone crop have a "Phone crop" field; leave it empty to use the main photo.
 - In longer text, `**bold**` makes bold and `[link text](https://…)` makes a link. `{registerUrl}` stands for the Register link from Race details.
 - Publishing refreshes the live site within a few seconds (a signed webhook calls `/api/revalidate`).
@@ -58,13 +60,13 @@ The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are se
 - Jason clicks FormSubmit's "Activate Form" email after the first form is sent.
 - In Sanity, change the "Are there family or group discounts?" answer to `Yes. [Email us](#discount) to ask.` so it opens the discount popup.
 - Approve the form messages, including the proposed failure wording.
-- Find a new home for the 2026 photo gallery (the link still points to the old Squarespace site).
 - Invite Jason to the Sanity project (sanity.io/manage → Fields of Luck 5K → Members, Editor role).
 - When the domain moves to fieldsofluckrun.com, update the Sanity webhook address to `https://www.fieldsofluckrun.com/api/revalidate`.
 - Test in Safari, Firefox and on a real iPhone.
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-29: Added the Gallery page (`/gallery`) with the 250 photos from the old Squarespace gallery, managed in Sanity under "2026 Gallery". The recap's gallery link now goes there, so nothing breaks when the domain moves.
 - 2026-12-28: Forms now use FormSubmit's random code instead of Jason's email address, so his address is no longer in the site's code.
 - 2026-12-27: The contact form's "didn't send" line now sits under the Send button without making the section taller.
 - 2026-12-27: The address bar no longer keeps a section name (like `#faq`) after you scroll away from that section. It goes back to the plain page address (`components/SectionAddress.tsx`).

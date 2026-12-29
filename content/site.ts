@@ -255,8 +255,7 @@ export const site = {
     ] as Photo[],
     links: [
       { label: "2026 race results", url: "https://results.raceroster.com/v2/en-US/results/3kdcddfw7bsqryna/results" },
-      // Still on the old Squarespace site. It stops working after the move.
-      { label: "Full 2026 photo gallery", url: "https://www.fieldsofluckrun.com/gallery-jshjt" },
+      { label: "Full 2026 photo gallery", url: "/gallery" },
     ] as Link[],
     newsLabel: "In the news",
     news: [
@@ -267,6 +266,12 @@ export const site = {
       },
       { label: "KPBS", url: "https://www.kpbs.org/events/2026/03/15/fields-of-luck-5k-at-the-flower-fields" },
     ] as Link[],
+  },
+
+  // The gallery's photos live only in Sanity; without it the page shows just the headline.
+  gallery: {
+    headline: "2026 Photo Gallery",
+    photos: [] as Photo[],
   },
 
   contact: {

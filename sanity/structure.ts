@@ -13,6 +13,7 @@ export const structure: StructureResolver = (S) => {
       single("faq", "FAQ"),
       single("partners", "Partners"),
       single("recap", "2026 Recap"),
+      single("gallery", "2026 Gallery"),
       S.divider(),
       single("settings", "Site settings"),
     ]);

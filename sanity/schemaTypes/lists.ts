@@ -91,3 +91,34 @@ export const recap = defineType({
   ],
   preview: { prepare: () => ({ title: "2026 Recap" }) },
 });
+
+// The 2026 photo gallery page (/gallery). Photos can be added, removed and dragged into order.
+export const gallery = defineType({
+  name: "gallery",
+  title: "2026 Gallery",
+  type: "document",
+  icon: ImagesIcon,
+  fields: [
+    headline,
+    defineField({
+      name: "photos",
+      title: "Photos",
+      type: "array",
+      options: { layout: "grid" },
+      of: [
+        defineArrayMember({
+          type: "image",
+          fields: [
+            defineField({
+              name: "alt",
+              title: "Alt text",
+              type: "string",
+              description: "Optional. Photos without it are read out as \"Race photo 12 of 250\".",
+            }),
+          ],
+        }),
+      ],
+    }),
+  ],
+  preview: { prepare: () => ({ title: "2026 Gallery" }) },
+});
