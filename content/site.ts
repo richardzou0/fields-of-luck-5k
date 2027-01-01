@@ -28,7 +28,7 @@ export const site = {
     description:
       "A limited-entry 5K through The Flower Fields at Carlsbad Ranch on Sunday, March 14, 2027. T-shirt, medal and Flower Fields admission included.",
     shareImage: { src: "/images/share-image.jpg", width: 1200, height: 630, alt: "Fields of Luck 5K" },
-    logo: { src: "/images/logos/fields-of-luck.png", width: 333, height: 82, alt: "Fields of Luck 5K" },
+    logo: { src: "/images/logos/fields-of-luck-2027.png", width: 600, height: 587, alt: "Fields of Luck 5K" },
     photoCredit: "Photos: Toby Ogden & The Flower Fields",
     copyright: "© 2027",
   },

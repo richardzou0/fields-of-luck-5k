@@ -56,7 +56,8 @@ The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are se
 
 ## Still to do before launch
 - Replace the 2026 course map placeholder (`public/images/course-map-2026-placeholder.png`).
-- Get the original logo (ideally SVG) for a sharper header logo and a proper favicon.
+- Upload the new 2027 logo (`public/images/logos/fields-of-luck-2027.png`) in Sanity → Settings → Brand → Logo once this change is live. Sanity still holds the old wordmark, and it overrides the file.
+- Make a favicon from the new logo.
 - Jason clicks FormSubmit's "Activate Form" email after the first form is sent.
 - In Sanity, change the "Are there family or group discounts?" answer to `Yes. [Email us](#discount) to ask.` so it opens the discount popup.
 - Approve the form messages, including the proposed failure wording.
@@ -66,6 +67,7 @@ The address lives in the hosting setting `NEXT_PUBLIC_FORMS_EMAIL`. Forms are se
 - The hero video has no pause control (removed at Richard's request). Accessibility rules (WCAG 2.2.2) ask for one on moving video longer than 5 seconds, so add it back if the site must meet WCAG 2.2 AA.
 
 ## Recent Changes
+- 2026-12-31: Swapped in the new 2027 badge logo (from `Fields Of Luck - 2027-01.ai`) in the header and phone menu. It's square, so it's sized by height to fit the header.
 - 2026-12-29: Added the Gallery page (`/gallery`) with the 250 photos from the old Squarespace gallery, managed in Sanity under "2026 Gallery". The recap's gallery link now goes there, so nothing breaks when the domain moves.
 - 2026-12-28: Forms now use FormSubmit's random code instead of Jason's email address, so his address is no longer in the site's code.
 - 2026-12-27: The contact form's "didn't send" line now sits under the Send button without making the section taller.

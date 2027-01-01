@@ -104,7 +104,7 @@ export function MenuProvider({
           }`}
         >
           <div className="flex h-16 shrink-0 items-center justify-between px-gutter">
-            <Image src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} className="block h-auto w-[170px]" />
+            <Image src={logo.src} width={logo.width} height={logo.height} alt={logo.alt} className="block h-14 w-auto" />
             {!fromBar && (
               <button
                 type="button"

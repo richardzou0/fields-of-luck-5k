@@ -46,7 +46,7 @@ export function SiteHeader({ logo, menu, register }: { logo: Photo; menu: MenuIt
             height={logo.height}
             alt={logo.alt}
             preload
-            className="block h-auto w-[170px] nav:w-[180px]"
+            className="block h-14 w-auto nav:h-[72px]"
           />
         </SmartLink>
         <nav aria-label="Main" className="hidden items-center gap-[clamp(1.125rem,2.083vw,2.25rem)] nav:flex">
